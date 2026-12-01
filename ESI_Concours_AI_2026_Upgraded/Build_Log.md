@@ -23,11 +23,10 @@ status: complete
 ## 1. Public Academic Source Inventory
 
 ### A. Official ESI Algiers Concours & Curriculum Syllabi (`www.esi.dz`)
-- **Concours Portal:** `https://www.esi.dz/concours-pour-lacces-au-doctorat-lmd-2026-2027/` (Arrêté 064 du 20 Octobre 2026)
-  - Confirmed Specialty: **Intelligence Artificielle (IA)** — **46 postes ouverts**
-  - Confirmed Written Exams (Tuesday, December 8, 2026):
-    1. **Algorithmique et complexité** (1h30, 12h00–13h30)
-    2. **Apprentissage automatique** (2h00, 14h00–16h00)
+- **Concours Portal:** `https://www.esi.dz/concours-pour-lacces-au-doctorat-lmd-2026-2027/` (Arrêté 064 du 20 Octobre 2026 — historical baseline: `Algorithmique et complexité` `1h30`, `Apprentissage automatique` `2h00`)
+- **Current Target Exam Specification (2-Exam Weighted Format):**
+  1. **Épreuve Commune (`Algorithmique et complexité`):** Core Computer Science Foundations (Cycle Ingénieur / Licence–M1 level) — **Coefficient 1 (25%)**, **1h30 to 2h00**
+  2. **Épreuve de Spécialité (`Apprentissage automatique`):** Advanced Master / Option-specific topics (M1–M2 level) — **Coefficient 3 (75%)**, **2h00 to 3h00**
 - **Official Syllabus & Concours History Documents Parsed:**
   - Historical Doctorat Concours papers (`2006, 2008, 2012–2013, 2014–2015, 2015–2016, 2016–2017`) plus official syllabus notices (`2017–2018` shift to `Algorithmique et complexité`, `2021–2023`, `2024–2025`, and `2026–2027`).
   - `1CP` / `2CP`: `ALSDS` (*Static Algorithms & Data Structures*), `SFSD` (*File Structures & External Memory*), `PRST1/2`, `LOGM`
@@ -69,3 +68,4 @@ All files in `ESI_Concours_AI_2026_Upgraded/` are validated via `scripts/verify_
 - Mermaid `graph TD`, `flowchart`, and `mindmap` structural validation (banning raw `<`/`>`/`<=`/`>=` inside `mindmap` blocks)
 - Numerical & algorithmic unit verification (`scripts/verify_math_checks.py`): Binary Search, Insertion Sort, Lomuto Partition, Dijkstra, Bellman–Ford, Knapsack DP + B&B, Edmonds–Karp Max-Flow Min-Cut, MASD quadratic Hessian + Projected GD/Uzawa bounds, Hard & Soft-Margin ($C=0.25$) SVM primal-dual KKT, A* re-opening, 4-Queens AC-3 propagation, Vertex Cover $\le_p$ Dominating Set gadget, AdaBoost, PCA, 1D GMM EM, Q-Learning, and ROC-AUC.
 - **Post-Export Audit Remediation:** Re-verified historical `2006`–`2016` concours & `2018`–`2026` exam frequencies (`2006` 30-QCM Culture Générale, `6/6` Automata/Regex, `3/6`–`4/6` Chomsky, `3/6` CFG Ambiguity, `RO` Max-Flow `5/5`, `CRP` NP/reductions `4/5`, `ML` RL `4/4` full blocks / `5/5` finals, `MASD` Subgradient/Proximal `3` exams `2024–2026`), corrected `ESI 2015` ambiguity attribution, unified $L \equiv M$ notation, clarified `SFSD` $B^+$-tree leaf capacity, and replaced `\|` in GFM table math with `\Vert`.
+- **Exam-Weight & Duration Alignment:** Re-aligned [_Master_Index_and_Graph](_Master_Index_and_Graph.md), [Concours_Repeated_Topics_Analysis](03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), both mindmaps, both practice drill sheets, and all 21 `Exam Focus` headers strictly around the weighted two-exam structure (**Épreuve Commune**: Core CS Foundations Cycle Ingénieur / Licence–M1, **Coeff 1 = 25%**, **1h30–2h00**; **Épreuve de Spécialité**: Advanced Master / Option-specific M1–M2, **Coeff 3 = 75%**, **2h00–3h00**) without adding external topics, re-balancing the 10-Day Concours Study Sequence (`~30%` Commune / `~70%` Spécialité) and adding `1h30–2h00` / `2h00–3h00` pacing rules, closed-book recall drills, and 3-minute sanity checklists.

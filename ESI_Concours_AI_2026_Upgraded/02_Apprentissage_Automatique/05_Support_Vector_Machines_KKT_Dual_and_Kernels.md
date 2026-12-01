@@ -21,7 +21,7 @@ status: complete
 # Support Vector Machines: Primal, Dual, KKT, and Kernels
 
 > [!IMPORTANT]
-> **Exam Focus (ESI ML / MASD / Concours)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 1 (ESI ML / MASD, 2h00–3h00)**
 > SVM is one of the highest-yield topics in ESI AI exams (`2021–2026` ML CI/CF exams every year!). You must know BOTH: (1) how to derive the **Dual QP** from the **Primal QP** using Lagrangian stationarity + **KKT complementary slackness** (including soft-margin $0 \le \alpha_i \le C$ box constraints), and (2) how to solve small 2D/3D SVM instances **by hand** cleanly, plus explain **Mercer's Theorem** and **Hinge Loss equivalence**.
 
 ## Prerequisites & Connections

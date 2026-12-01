@@ -20,7 +20,7 @@ status: complete
 # Complexity Classes, Polynomial Reductions, and NP-Completeness Proofs
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS CRP / Concours)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 1 (ESI 2CS CRP / Concours, 1h30–2h00)**
 > NP-completeness proofs are the centerpiece of theoretical computer science exams at ESI (`2024–2025` $\text{VERTEX COVER} \le_p \text{DOMINATING SET}$, `2025–2026` Taquin $\in \mathbf{NP}$). To prove a decision problem $\Pi$ is **NP-Complete**, you MUST write BOTH steps rigorously: (1) **$\Pi \in \mathbf{NP}$** via a polynomial-length certificate + polynomial-time verifier, and (2) **$\Pi' \le_p^m \Pi$** from a known NP-Complete problem $\Pi'$ with explicit polynomial construction $f(x)$, runtime proof, and **bi-directional equivalence** ($x \in \Pi' \iff f(x) \in \Pi$)!
 
 ## Prerequisites & Connections

@@ -18,12 +18,12 @@ status: complete
 # Machine Learning Theory: Visual Mindmap Architecture
 
 > [!TIP]
-> **Navigation**
-> Return to [Master Index](../_Master_Index_and_Graph.md), inspect [Repeated Concours & Exam Topics Analysis](../03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), or jump directly to [Worked Machine Learning Problems](../03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Machine_Learning.md).
+> **Navigation — Épreuve de Spécialité (Coefficient 3 | 75% | 2h00–3h00 | Master M1–M2)**
+> Return to [Master Index](../_Master_Index_and_Graph.md), inspect [Repeated Concours & Exam Topics Analysis](../03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), or jump directly to [Worked Machine Learning Problems](../03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Machine_Learning.md). *(Worth 3× per point — master full symbolic derivations and numeric traces!)*
 
 ---
 
-## 1. Master Machine Learning Mindmap (Exam 2 Scope)
+## 1. Master Machine Learning Mindmap (Épreuve de Spécialité — Coeff 3, 2h00–3h00)
 
 ```mermaid
 mindmap

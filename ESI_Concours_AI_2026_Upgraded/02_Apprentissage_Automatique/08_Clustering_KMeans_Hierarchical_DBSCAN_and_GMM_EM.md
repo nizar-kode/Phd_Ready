@@ -23,7 +23,7 @@ status: complete
 # Clustering & GMM with Expectation–Maximization Proof
 
 > [!IMPORTANT]
-> **Exam Focus (ESI ML / ANAD / Concours)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 2 (ESI ML / ANAD, 2h00–3h00)**
 > Beyond tracing K-Means, K-Medoids (PAM), Agglomerative Clustering, DBSCAN, and Apriori/FP-Growth, doctoral exams require: (1) **K-Means finite convergence proof** via monotonic WCSS coordinate descent & Voronoi tessellation, (2) **Ward's linkage** inertia formula, and (3) **full EM derivation for Gaussian Mixture Models (GMM)** using Jensen's Inequality (ELBO) and exact closed-form M-step updates!
 
 ## Prerequisites & Connections

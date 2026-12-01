@@ -21,7 +21,7 @@ status: complete
 # Formal Verification (Hoare Logic), Computability, and Prolog
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS CRP / 1CS THP)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 2 (ESI 2CS CRP / 1CS THP, 1h30–2h00)**
 > Unlike generic CS curricula, ESI's **CRP** module tests **Hoare Logic $\{E\}\,P\,\{S\}$ formal proofs**, **Fixed-Point Semantics** of recursion, and **Prolog SLD-resolution**, while **1CS THP** (and past 2006–2016 Doctorat concours) heavily tests **Chomsky Hierarchy, DFA Minimization, CFG Ambiguity, Automata $\leftrightarrow$ Regex, Primitive Recursive functions, and Undecidability**. Do not overlook these—they regularly account for 25–40% of theoretical exam marks!
 
 ## Prerequisites & Connections

@@ -21,7 +21,7 @@ status: complete
 # Evaluation Metrics, Loss Functions, ROC/AUC, and Validation
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS ML / ANAD / Concours)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 1 (ESI 2CS ML / ANAD, 2h00–3h00)**
 > ESI exams consistently test metric selection traps on imbalanced data (Precision vs. Recall vs. $F_1$ vs. PR-AUC vs. ROC-AUC), exact **ROC curve construction & probabilistic AUC theorem**, **loss function gradients & outlier robustness** (MSE vs. MAE vs. Huber, Cross-Entropy vs. Hinge), and **leakage-free validation** (Stratified & Nested Cross-Validation).
 
 ## Prerequisites & Connections

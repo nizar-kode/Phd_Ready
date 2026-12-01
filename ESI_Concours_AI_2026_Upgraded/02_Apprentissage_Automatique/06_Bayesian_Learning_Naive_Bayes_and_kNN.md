@@ -21,7 +21,7 @@ status: complete
 # Bayesian Learning, Naive Bayes, and k-Nearest Neighbors
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS ML / Concours)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 2 (ESI 2CS ML, 2h00–3h00)**
 > Beyond basic definitions, doctoral exams test: (1) **Bayes Optimal Decision Rule** minimizing expected 0–1 loss, (2) **MLE/MAP derivations** and **Laplace smoothing** in Naive Bayes, (3) **when Gaussian Naive Bayes collapses to a linear vs. quadratic boundary (LDA/QDA)**, and (4) **Cover–Hart asymptotic error bound** for 1-NN ($R^* \le R_{1\text{-NN}} \le 2R^*$), **Mahalanobis distance**, and the **Curse of Dimensionality**.
 
 ## Prerequisites & Connections

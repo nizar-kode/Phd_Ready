@@ -13,11 +13,12 @@ importance: critical
 status: complete
 ---
 
-# ESI Concours Practice: Algorithmique et Complexité (1h30)
+# Épreuve Commune Practice: Algorithmique et Complexité (Coeff 1 | 1h30–2h00)
 
 > [!NOTE]
-> **How to Use This Drill Sheet**
-> Modelled directly on 2021–2026 ESI **CRP**, **RO**, **THP**, **ALSDS**, and **SFSD** exams. Attempt each problem in 20–25 minutes under timed conditions before checking the grading-key solution below. All numeric traces are verified programmatically.
+> **How to Use This Drill Sheet (Core CS Foundations — Cycle Ingénieur / Licence–M1)**
+> - **Exam Weight & Role:** **Coefficient 1 (25% of total score)**. Your objective is **fast, clean execution** across core foundations without burning excessive time or dropping careless marks.
+> - **Time-Window Pacing (`1h30` vs. `2h00`):** Solve all 4 problems below in **90 minutes** (`20–25 min` each) without notes. If your exam is `2h00` (`120 min`), reserve the extra `30 min` strictly to run the **Pre-Submission Sanity Checklist** and trace one additional closed-book drill from the existing notes below. All numeric traces are verified programmatically.
 
 ## Navigation
 - [Master Index](../_Master_Index_and_Graph.md) | [Repeated Topics Analysis](Concours_Repeated_Topics_Analysis.md) | [Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
@@ -108,3 +109,20 @@ Prove rigorously that **Half-Clique** is **NP-Complete** by reduction from **CLI
    - *Termination:* Inside loop, $i < n \implies V = n - i \ge 1 > 0$, and $i \leftarrow i + 1$ strictly decrements $V$ by $1$ each step, guaranteeing termination.
    - *Exit (`IMP2`):* $(I \land \neg(i < n)) \equiv (0 \le i \le n \land i \ge n \land s = \frac{i(i+1)}{2}) \implies i = n \implies s = \frac{n(n+1)}{2}$. $\blacksquare$
 2. **IDS + Alpha-Beta (ESI CRP 2023–2024):** IDS provides anytime best-move estimates if time expires AND uses move evaluations from depth $d-1$ to **order successors** at depth $d$, triggering maximal $\alpha$-$\beta$ cutoffs ($O(b^{d/2})$ vs. $O(b^d)$)! (See [06_State_Space_Search_AStar_Games_and_CSP](../01_Algorithmique_et_Complexite/06_State_Space_Search_AStar_Games_and_CSP.md) and [09_Formal_Verification_Hoare_Logic_and_Computability](../01_Algorithmique_et_Complexite/09_Formal_Verification_Hoare_Logic_and_Computability.md).)
+
+---
+
+## Closed-Book Core Recall Drills (Already Verified in Vault)
+If preparing for a **2h00** paper, test yourself closed-book on these existing vault traces before checking the source notes:
+1. **A\* $p$-Relaxed Bound & Inadmissible Trap:** Re-derive $C \le p\,C_{\text{opt}}$ (`CRP 2024–2025`) and explain the $H(B) = 20 > 10$ failure (`2025–2026`) in [06_State_Space_Search_AStar_Games_and_CSP](../01_Algorithmique_et_Complexite/06_State_Space_Search_AStar_Games_and_CSP.md).
+2. **4-Queens AC-3 Full Lookahead:** Trace $X_1 = 1$ (wipeout) and $X_1 = 2 \to (2,4,1,3)$ in [06_State_Space_Search_AStar_Games_and_CSP](../01_Algorithmique_et_Complexite/06_State_Space_Search_AStar_Games_and_CSP.md).
+3. **Simplex Sensitivity & Dual Shortcut:** Derive added/deleted-constraint updates and dual $y_i^* = -\bar{c}_{s_i}$ in [05_Linear_Programming_Duality_and_Branch_and_Bound](../01_Algorithmique_et_Complexite/05_Linear_Programming_Duality_and_Branch_and_Bound.md).
+4. **$\text{VERTEX COVER} \le_p \text{DOMINATING SET}$:** Reconstruct the triangle gadget $w_e$ keeping original edges $E$ (`CRP 2024–2025`) in [07_Complexity_Classes_Reductions_and_NP_Completeness](../01_Algorithmique_et_Complexite/07_Complexity_Classes_Reductions_and_NP_Completeness.md).
+5. **$B^+$-Tree Block Math & Type-0 Erasing Trap:** Re-compute $20k + 8 \le 8192$ / $60\%$ leaf fill (`SFSD 2025–2026`) in [02_Data_Structures_Sorting_and_External_Memory](../01_Algorithmique_et_Complexite/02_Data_Structures_Sorting_and_External_Memory.md) and check Chomsky grammar vs. language type + $aF \to \varepsilon$ in [09_Formal_Verification_Hoare_Logic_and_Computability](../01_Algorithmique_et_Complexite/09_Formal_Verification_Hoare_Logic_and_Computability.md).
+
+> [!TIP]
+> **Pre-Submission 3-Minute Sanity Checklist (Épreuve Commune)**
+> - **Recurrences & Potential:** Did you verify the regularity condition $a f(n/b) \le c f(n)$ in Master Case 3 and show $\Phi(D_0)=0, \Phi(D_i)\ge 0$?
+> - **NP Reductions:** Did you prove BOTH $\Pi \in \mathbf{NP}$ (certificate + poly-time verifier) AND BOTH directions ($\Rightarrow$ and $\Leftarrow$) of $\Pi_{\text{known}} \le_p \Pi_{\text{new}}$?
+> - **Max-Flow Min-Cut:** Does your saturated $(S, T)$ cut capacity equal $|f^*|$ exactly?
+> - **DFA / Hoare / Files:** Did you complete the DFA before taking its complement, verify loop variant strict decrease $V_{\text{new}} < V_{\text{old}}$, and count only disk block I/Os (`LireDir`/`EcrireDir`) in `SFSD`?

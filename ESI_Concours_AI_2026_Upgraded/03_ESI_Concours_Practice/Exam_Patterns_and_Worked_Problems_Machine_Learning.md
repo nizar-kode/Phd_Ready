@@ -15,11 +15,12 @@ importance: critical
 status: complete
 ---
 
-# ESI Concours Practice: Apprentissage Automatique (2h00)
+# Épreuve de Spécialité Practice: Apprentissage Automatique (Coeff 3 | 2h00–3h00)
 
 > [!NOTE]
-> **How to Use This Drill Sheet**
-> Modelled directly on 2021–2026 ESI **MASD**, **ML**, **ANAD**, and **TOAI** exams. Attempt every derivation and manual calculation in 25–30 minutes each before checking the verified solutions.
+> **How to Use This Drill Sheet (Advanced Master / Option-Specific M1–M2)**
+> - **Exam Weight & Role:** **Coefficient 3 (75% of total score — 3× multiplier)**. Every extra point gained here moves your final ranking three times faster than Épreuve Commune; write every intermediate derivative, eigenvalue, and KKT step explicitly for maximum partial credit!
+> - **Time-Window Pacing (`2h00` vs. `3h00`):** Solve all 4 core derivations below in **120 minutes** (`30 min` each) without notes. If your exam lasts **2h30–3h00** (`150–180 min`), use the remaining `30–60 min` to double-check matrix/Hessian algebra via the **Pre-Submission Sanity Checklist** and drill the additional **Closed-Book Specialty Recall Drills** below.
 
 ## Navigation
 - [Master Index](../_Master_Index_and_Graph.md) | [Repeated Topics Analysis](Concours_Repeated_Topics_Analysis.md) | [ML Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
@@ -111,3 +112,18 @@ $x_1 = (0, 0)^T,\ y_1 = -1$; \quad $x_2 = (2, 0)^T,\ y_2 = -1$; \quad $x_3 = (2,
    - $0.9$ beats all 3 negatives ($3$ wins).
    - $0.4$ beats $0.3, 0.1$ ($2$ wins, loses to $0.8$).
    - $\widehat{\text{AUC}} = \frac{3 + 2}{6} = \frac{5}{6} \approx \mathbf{0.8333}$. $\blacksquare$
+
+---
+
+## Closed-Book Specialty Recall Drills (Already Verified in Vault)
+For a **2h00–3h00** M1–M2 specialty exam, test yourself closed-book on these remaining high-yield proofs already in your notes:
+1. **Constrained Optimization & Proximal (`MASD`):** Re-derive Projected GD (`0 < tau < 2m/M^2` vs `0 < tau < 2/M`), Uzawa (`0 < tau < 2m/c^2`), and Elastic Net Forward–Backward soft-thresholding (`2025–2026 CF`) in [01_Convex_Analysis_and_Optimization_Theory](../02_Apprentissage_Automatique/01_Convex_Analysis_and_Optimization_Theory.md) and [03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net](../02_Apprentissage_Automatique/03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net.md).
+2. **GLM & Bayesian Models:** Prove Logistic Hessian $X^T W X \succeq 0$ + Softmax gradient $\hat{y}_k - y_k$ in [04_Logistic_Regression_Softmax_and_GLM](../02_Apprentissage_Automatique/04_Logistic_Regression_Softmax_and_GLM.md); distinguish Dirichlet MAP mode ($\beta_v = \alpha + 1$) vs. posterior predictive mean ($\operatorname{Dir}(1,\dots,1)$ Laplace $+1$) and Cover–Hart $2R^*(1-R^*)$ in [06_Bayesian_Learning_Naive_Bayes_and_kNN](../02_Apprentissage_Automatique/06_Bayesian_Learning_Naive_Bayes_and_kNN.md).
+3. **ANAD Multivariate Algebra:** Write Fisher LDA $S_W^{-1}S_B$ vs. $V^{-1}E$ (`Huygens V = E + D`), 1-way ANOVA $F$-test, normed ACP (`inertia = p`, Kaiser $\lambda > 1$, $\cos^2$), and AFC $\chi^2$ metric in [09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD](../02_Apprentissage_Automatique/09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD.md).
+4. **SLT, Deep Learning & Metaheuristics:** Prove $\operatorname{VC}(\text{Hyperplanes in }\mathbb{R}^d) \le d+1$ via Radon in [02_Statistical_Learning_Theory_Bias_Variance_PAC_VC](../02_Apprentissage_Automatique/02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md); derive matrix backprop $\delta^{[\ell]}$, CNN output size/params, and Attention $1/\sqrt{d_k}$ variance in [10_Deep_Learning_Backprop_CNN_RNN_and_Transformers](../02_Apprentissage_Automatique/10_Deep_Learning_Backprop_CNN_RNN_and_Transformers.md); contrast SA/Tabu/GA/ACO/NSGA-II in [11_Reinforcement_Learning_and_Metaheuristics](../02_Apprentissage_Automatique/11_Reinforcement_Learning_and_Metaheuristics.md).
+
+> [!TIP]
+> **Pre-Submission 3-Minute Sanity Checklist (Épreuve de Spécialité — Coeff 3)**
+> - **MASD Optimization:** Did you check Hessian symmetry + Sylvester principal minors ($\Delta_k > 0$), and use the right denominator ($2/M$ unconstrained/convex PGD, $2m/M^2$ strongly convex PGD, $2m/c^2$ Uzawa)?
+> - **SVM & KKT:** Did you check $\sum \alpha_i y_i = 0$, $0 \le \alpha_i \le C$, complementary slackness for every point, and sign of $b$ in $y_i(w^T x_i + b) \ge 1 - \xi_i$?
+> - **Probabilities & ACP/ANAD:** Do posterior/EM weights sum to $1$, do PCA eigenvalues sum to $\operatorname{tr}(V)$ (or $p$ for normed ACP), and did you avoid train/CV data leakage (fit scaler/PCA/SMOTE inside each training fold only)?

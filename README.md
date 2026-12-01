@@ -1,9 +1,9 @@
 # PhD Ready — ESI Doctorat IA Concours Knowledge Vault
 
-Structured, intuitive, and mathematically rigorous study repository and verification suite for the **ESI Algiers Doctorat LMD en Intelligence Artificielle** entrance exam, covering both written subjects:
+Structured, intuitive, and mathematically rigorous study repository and verification suite for the **ESI Algiers Doctorat LMD en Intelligence Artificielle** entrance exam, organized strictly around the `9` target modules and weighted two-exam structure:
 
-1. **Algorithmique et complexité** (1h30) — `CRP`, `1CS RO`, `1CS THP`, `ALSDS`, `SFSD`
-2. **Apprentissage automatique** (2h00) — `ML`, `MASD`, `ANAD`, `TOAI`
+1. **Épreuve Commune — Algorithmique et complexité** (`Coefficient 1` · `25%` · `1h30 to 2h00`) — Core CS Foundations (Cycle Ingénieur / Licence–M1): `CRP`, `1CS RO`, `1CS THP`, `ALSDS`, `SFSD`
+2. **Épreuve de Spécialité — Apprentissage automatique** (`Coefficient 3` · `75%` · `2h00 to 3h00`) — Advanced Master / Option-Specific (M1–M2): `ML`, `MASD`, `ANAD`, `TOAI`
 
 ## Repository Structure
 

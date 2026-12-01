@@ -21,7 +21,7 @@ status: complete
 # Logistic Regression, Softmax Regression, and GLMs
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS-SID ML / ANAD)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 2 (ESI 2CS-SID ML / ANAD, 2h00–3h00)**
 > Mme Hamdad's ESI ML course emphasizes **Odds & Odds Ratios**, the **Logit link**, **Bernoulli MLE derivation** of Log-Loss, why there is **no closed-form solution** (requiring Gradient Descent or **Newton–Raphson / IRLS**), **convexity via the Hessian $X^T W X \succeq 0$**, and why **regularization ($L_2$)** prevents weight explosion on linearly separable datasets!
 
 ## Prerequisites & Connections

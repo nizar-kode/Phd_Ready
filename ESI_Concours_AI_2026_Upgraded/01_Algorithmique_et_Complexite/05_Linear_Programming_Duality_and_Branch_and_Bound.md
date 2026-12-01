@@ -20,7 +20,7 @@ status: complete
 # Linear Programming, Duality, and Branch and Bound
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 1CS RO / 2CS TOAI & CRP)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 1 (ESI 1CS RO / 2CS TOAI & CRP, 1h30–2h00)**
 > ESI Operations Research and Optimization exams test: (1) formulating real problems as LP/ILP (PL/PLNE), (2) running Simplex tableau iterations (including Two-Phase & deducing optimal tableaus after adding a constraint), (3) constructing the Dual LP and applying **Weak/Strong Duality & Complementary Slackness**, and (4) executing **Branch and Bound** (*Séparation et Évaluation*) on ILP, 0/1 Knapsack, and TSP.
 
 ## Prerequisites & Connections

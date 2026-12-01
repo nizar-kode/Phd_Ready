@@ -19,8 +19,8 @@ status: complete
 # Asymptotic Analysis, Recurrences, and Amortized Analysis
 
 > [!IMPORTANT]
-> **Exam Focus (ESI Algorithmique & Complexité)**
-> In the 1h30 ESI written exam, asymptotic proofs, tight bounds on tricky loops/recurrences, and amortized cost proofs frequently open Exercise 1. Never just quote $O(\cdot)$ without justifying $\Theta(\cdot)$ bounds, checking regularity conditions in the Master Theorem, or writing an explicit potential function $\Phi$.
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 1 (ESI ALSDS / CRP, 1h30–2h00)**
+> In the 1h30–2h00 Épreuve Commune (Coeff 1 — 25% weight), asymptotic proofs, tight bounds on tricky loops/recurrences, and amortized cost proofs frequently open Exercise 1. Never just quote $O(\cdot)$ without justifying $\Theta(\cdot)$ bounds, checking regularity conditions in the Master Theorem, or writing an explicit potential function $\Phi$.
 
 ## Prerequisites & Connections
 - [Data Structures & Sorting Lower Bounds](02_Data_Structures_Sorting_and_External_Memory.md)

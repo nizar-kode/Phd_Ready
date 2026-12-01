@@ -21,7 +21,7 @@ status: complete
 # State-Space Search, A*, Adversarial Games, and CSPs
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS CRP / TOAI)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 1 (ESI 2CS CRP / TOAI, 1h30–2h00)**
 > Look at 2021–2026 ESI CRP exams: **A* admissibility & consistency proofs**, **Best-First vs. A* / UCS maze & graph traces**, **Iterative Deepening + Alpha-Beta**, and **CSP Full Lookahead (AC-3) execution traces** appear on almost every exam! Know both the intuitive trace rules and the exact mathematical proofs.
 
 ## Prerequisites & Connections

@@ -21,7 +21,7 @@ status: complete
 # Statistical Learning Theory: Bias-Variance, PAC Learning, and VC-Dimension
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS ML / MASD / Concours)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 1 (ESI 2CS ML / MASD, 2h00–3h00)**
 > Written AI PhD exams love proving *why* models generalize or overfit. You should be able to derive the **Bias–Variance–Noise decomposition** line-by-line from $\mathbb{E}[(y - \hat{f}(x))^2]$, explain **Empirical vs. Structural Risk Minimization (ERM vs. SRM)**, compute the **VC-dimension** of simple hypothesis classes (thresholds, intervals, hyperplanes), and state **Hoeffding / PAC sample complexity bounds**.
 
 ## Prerequisites & Connections

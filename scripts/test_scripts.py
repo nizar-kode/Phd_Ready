@@ -270,6 +270,28 @@ class TestScraperUtilities(unittest.TestCase):
                 f"Unrequested module {match.group(0) if match else ''} leaked into {path.relative_to(repo_root)}",
             )
 
+    def test_exam_structure_weights_and_durations(self) -> None:
+        """Verify two-exam weighted structure (Coeff 1 vs Coeff 3) and 28-note count."""
+        repo_root = Path(__file__).resolve().parent.parent
+        vault_dir = repo_root / "ESI_Concours_AI_2026_Upgraded"
+        md_files = list(vault_dir.rglob("*.md"))
+        self.assertEqual(len(md_files), 28)
+
+        for rel in (
+            "README.md",
+            "ESI_Concours_AI_2026_Upgraded/_Master_Index_and_Graph.md",
+            "ESI_Concours_AI_2026_Upgraded/03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md",
+        ):
+            text = (repo_root / rel).read_text(encoding="utf-8")
+            self.assertIn("Épreuve Commune", text)
+            self.assertIn("Épreuve de Spécialité", text)
+            self.assertRegex(text, r"Coeff(?:icient)?\s*1")
+            self.assertRegex(text, r"Coeff(?:icient)?\s*3")
+            self.assertIn("1h30", text)
+            self.assertIn("2h00", text)
+            self.assertIn("3h00", text)
+            self.assertNotRegex(text, r"12h00|13h30|14h00|16h00")
+
     def test_verify_vault_rejects_escaped_pipe_in_table_math(self) -> None:
         r"""Verify table inline math rejects `|` and `\|` while allowing `\Vert`."""
         bad_body = (

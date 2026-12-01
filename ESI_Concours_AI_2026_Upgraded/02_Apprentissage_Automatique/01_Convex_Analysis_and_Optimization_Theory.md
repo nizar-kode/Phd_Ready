@@ -22,7 +22,7 @@ status: complete
 # Convex Analysis and Optimization Theory for Machine Learning
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS-SID MASD / Machine Learning)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 1 (ESI 2CS-SID MASD / ML, 2h00–3h00)**
 > ESI's **MASD** module (Pr. H. Haddadou) directly bridges functional convex optimization with ML algorithms (Ridge, Lasso, Elastic Net, Logistic Regression, SVM). Exams routinely ask you to compute Hessian eigenvalues $(\lambda_{\min}, \lambda_{\max})$, prove $m$-strong convexity and $L$-smoothness, derive exact fixed/optimal learning-rate bounds $\tau \in (0, 2/L)$, apply **KKT / Uzawa**, and write **Forward-Backward Proximal** iterations for non-smooth $L_1$ penalties!
 
 ## Prerequisites & Connections

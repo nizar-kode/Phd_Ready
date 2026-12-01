@@ -20,7 +20,7 @@ status: complete
 # Dynamic Programming and Greedy Algorithm Proofs
 
 > [!IMPORTANT]
-> **Exam Focus (ESI CRP / RO)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 2 (ESI CRP / RO, 1h30–2h00)**
 > ESI exams never award full points for just writing a DP table or greedy rule. You must explicitly state: (1) the **DP state definition**, (2) the **Bellman recurrence** with base cases and evaluation order, (3) **time/space complexity** (noting pseudo-polynomiality when applicable), and for greedy algorithms, either prove correctness via an **exchange argument** or give an explicit **counterexample** (like 0/1 Knapsack!).
 
 ## Prerequisites & Connections

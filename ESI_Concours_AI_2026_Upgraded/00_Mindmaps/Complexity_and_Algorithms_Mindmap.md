@@ -18,12 +18,12 @@ status: complete
 # Complexity and Algorithms: Visual Mindmap Architecture
 
 > [!TIP]
-> **Navigation**
-> Return to [Master Index](../_Master_Index_and_Graph.md), inspect [Repeated Concours & Exam Topics Analysis](../03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), or jump directly to [Worked Algo & Complexity Problems](../03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Algo_Complexity.md).
+> **Navigation — Épreuve Commune (Coefficient 1 | 25% | 1h30–2h00 | Core CS Foundations)**
+> Return to [Master Index](../_Master_Index_and_Graph.md), inspect [Repeated Concours & Exam Topics Analysis](../03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), or jump directly to [Worked Algo & Complexity Problems](../03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Algo_Complexity.md). *(Prioritize `01–07` & `09` before Tier-3 Approximation `08`.)*
 
 ---
 
-## 1. Master Taxonomy Mindmap (Exam 1 Scope)
+## 1. Master Taxonomy Mindmap (Épreuve Commune — Coeff 1, 1h30–2h00)
 
 ```mermaid
 mindmap

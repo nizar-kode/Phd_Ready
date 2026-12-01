@@ -23,7 +23,7 @@ status: complete
 # Dimensionality Reduction: PCA, SVD, LDA, and Factorial Analysis
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS-SID ANAD / ML)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 1 (ESI 2CS-SID ANAD / ML, 2h00–3h00)**
 > In ESI's **ANAD** and **ML** exams, PCA (ACP) is never just "compute eigenvalues." You must understand the **Rayleigh quotient variance-maximization proof**, **minimum reconstruction error proof**, **SVD equivalence**, **normalized vs. unnormalized ACP** (Kaiser criterion, $\cos^2$, correlation circle), **Fisher's LDA** ($D^{-1} E u = \lambda u$), and **Correspondence Analysis (AFC / ACM)** via $\chi^2$ distance!
 
 ## Prerequisites & Connections

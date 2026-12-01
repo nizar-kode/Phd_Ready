@@ -21,7 +21,7 @@ status: complete
 # Data Structures, Sorting Lower Bounds, and External Memory
 
 > [!IMPORTANT]
-> **Exam Focus (ESI ALSDS / SFSD / CRP)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 2 (ESI ALSDS / SFSD / CRP, 1h30–2h00)**
 > ESI algorithm exams frequently combine structural invariants with exact complexity proofs: why comparison sorting is $\Omega(n \log n)$, why `build_heap` is $\Theta(n)$ (not $O(n\log n)$), why Union-Find with rank + path compression beats naive trees, and how $B$-Trees / $B^+$-Trees / Dynamic Hashing / `TOF`/`LOF` minimize disk I/O in **SFSD**.
 
 ## Prerequisites & Connections

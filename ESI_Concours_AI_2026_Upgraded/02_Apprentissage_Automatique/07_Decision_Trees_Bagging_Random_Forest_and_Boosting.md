@@ -22,7 +22,7 @@ status: complete
 # Decision Trees, Bagging, Random Forests, and Boosting
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS ML / Concours)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 2 (ESI 2CS ML, 2h00–3h00)**
 > ESI ML exams consistently test: (1) manual calculation of **Entropy, Information Gain, Gain Ratio (C4.5), and Gini (CART)**, (2) **why Bagging & Random Forest reduce variance** ($\rho\sigma^2 + \frac{1-\rho}{B}\sigma^2$) and how **OOB error** works, and (3) **AdaBoost** weight updates and its exact **exponential loss derivation** of $\alpha_t = \frac{1}{2}\ln\!\left(\frac{1-\epsilon_t}{\epsilon_t}\right)$ + **Gradient Boosting**!
 
 ## Prerequisites & Connections

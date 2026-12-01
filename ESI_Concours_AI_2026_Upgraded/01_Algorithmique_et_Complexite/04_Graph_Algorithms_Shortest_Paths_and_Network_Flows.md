@@ -22,7 +22,7 @@ status: complete
 # Graph Algorithms, Shortest Paths, MSTs, and Network Flows
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 1CS RO / 2CS CRP / Concours)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 1 (ESI 1CS RO / 2CS CRP, 1h30–2h00)**
 > Graph problems span both **1CS RO** (Dijkstra, Bellman-Ford, Ford-Fulkerson, Kruskal, PERT/CPM longest path in DAG, Graph Coloring) and **2CS CRP** (BFS/DFS complexity & completeness, SCCs, structural invariants). Expect exact correctness proofs (loop invariants, cut property, augmenting paths / bottleneck reinforcement) and step-by-step execution traces.
 
 ## Prerequisites & Connections

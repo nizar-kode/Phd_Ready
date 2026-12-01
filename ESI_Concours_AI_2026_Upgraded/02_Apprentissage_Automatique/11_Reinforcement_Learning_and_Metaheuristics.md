@@ -22,7 +22,7 @@ status: complete
 # Reinforcement Learning and Combinatorial Metaheuristics
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS-SID ML Ch.4 / TOAI)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 1 (ESI 2CS-SID ML Ch.4 / TOAI, 2h00–3h00)**
 > ESI's 2023–2026 **ML** final exams tested **MDPs, Monte Carlo vs. TD, exploration–exploitation ($\varepsilon$-greedy), SARSA vs. Q-Learning, and hand-computed grid-world Q-Learning updates**, while **TOAI** tests **Simulated Annealing, Tabu Search, Genetic Algorithms, Ant Colony Optimization, and Pareto Multi-objective optimization (`NSGA-II`)**.
 
 ## Prerequisites & Connections

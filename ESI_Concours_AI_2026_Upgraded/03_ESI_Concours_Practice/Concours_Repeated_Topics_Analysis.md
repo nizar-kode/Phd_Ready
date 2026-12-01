@@ -17,26 +17,27 @@ status: complete
 
 > [!IMPORTANT]
 > **Executive Summary**
-> An empirical frequency audit of **official ESI Algiers Doctorat announcements (2015–2027)**, **past written ESI Doctorat concours papers (2006–2017)**, and **2018–2026 ESI module exams** across your 9 target modules (`CRP`, `RO`, `THP`, `ALSDS`, `SFSD` for Exam 1; `ML`, `MASD`, `ANAD`, `TOAI` for Exam 2).
+> An empirical frequency audit of **official ESI Algiers Doctorat announcements (2015–2027)**, **past written ESI Doctorat concours papers (2006–2017)**, and **2018–2026 ESI module exams** across your 9 target modules (`CRP`, `RO`, `THP`, `ALSDS`, `SFSD` for **Épreuve Commune — Coeff 1, 1h30–2h00**; `ML`, `MASD`, `ANAD`, `TOAI` for **Épreuve de Spécialité — Coeff 3, 2h00–3h00**).
 
 **Navigation:** [_Master_Index_and_Graph](../_Master_Index_and_Graph.md) | [Complexity_and_Algorithms_Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md) | [Machine_Learning_Theory_Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md) | [Exam_Patterns_and_Worked_Problems_Algo_Complexity](Exam_Patterns_and_Worked_Problems_Algo_Complexity.md) | [Exam_Patterns_and_Worked_Problems_Machine_Learning](Exam_Patterns_and_Worked_Problems_Machine_Learning.md)
 
 ---
 
-## 1. How the ESI Doctorat Concours Evolved (2006–2027)
+## 1. How the ESI Doctorat Concours Evolved (2006–2027) & Current Exam Weighting
 
-Understanding the official exam history prevents studying the wrong syllabus:
+Understanding both the official exam history and the **1:3 coefficient weighting** prevents studying the wrong topics or misallocating revision hours:
 
 | Period | Official Exam Format (`www.esi.dz`) | What Actually Appeared in Written Papers |
 | :--- | :--- | :--- |
 | **2006–2016** (SIQ Option) | **Exam 1:** `THL – Compilation` (2h) + **Exam 2:** `Systèmes & Réseaux` (2h) + Culture Générale | Finite Automata / Regex (`6/6`), Compiler translation/memory layout (`6/6`), Automaton-to-Language Matching (`4/6`), Chomsky Grammar-vs-Language & Erasing-Rule Trap (`3/6`, or `4/6` incl. `2012`), CFG Ambiguity & Precedence (`3/6`). |
 | **2017–2023** (SI & SIQ Options) | **Exam 1 shifted to:** `Algorithmique et complexité` (2h, then 1h30 in 2022–2023) | Compiler mechanics dropped; Exam 1 unified **CRP** (complexity, reductions, A*, CSP), **RO** (Simplex, flows, graphs), **ALSDS/SFSD** (structures & file I/O), and **THP** (automata, grammars, calculability). |
-| **2024–2025 & 2026–2027** (Doctorat **IA** — `Arrêté 1548` & `Arrêté 064`) | **Exam 1 (1h30):** `Algorithmique et complexité`<br>**Exam 2 (2h00):** `Apprentissage automatique` | Post-2017 Doctorat PDFs are not published online, so the exact 2026 syllabus is anchored directly to ESI's 9 undergraduate/engineering modules tested in 2018–2026 CI/CF exams. |
+| **2024–2027 Baseline** (Doctorat **IA** — `Arrêté 1548` & `Arrêté 064`) | **Exam 1 (1h30):** `Algorithmique et complexité`<br>**Exam 2 (2h00):** `Apprentissage automatique` | Post-2017 Doctorat PDFs are not published online, so the AI syllabus is anchored directly to ESI's 9 engineering/master modules tested in 2018–2026 CI/CF exams. |
+| **Target Format (This Year)** | **Épreuve Commune (Coeff 1, 1h30–2h00):** Core CS Foundations (Cycle Ingénieur / Licence–M1)<br>**Épreuve de Spécialité (Coeff 3, 2h00–3h00):** Advanced Master / Option-Specific (M1–M2) | **Weighted Score:** $\frac{1 \cdot S_{\text{Commune}} + 3 \cdot S_{\text{Spécialité}}}{4}$ (**25% vs. 75%**). Track 1 locks your **25% baseline** cleanly; Track 2 is the **3× ranking multiplier**! |
 
 > [!TIP]
-> **Why This Matters for Revision**
-> 1. **Track 1 (`Algorithmique et complexité`, 1h30)** is short and fast: expect **complexity recurrences / sorting/tree bounds**, **graph/flow or LP modeling**, **A\* admissibility / CSP or DP**, and **one NP-completeness proof** (plus possibly a `THP` grammar/automaton/decidability sub-question).
-> 2. **Track 2 (`Apprentissage automatique`, 2h00)** blends **pure ESI MASD math** (Hessian convexity, GD step bounds, Projected GD/Uzawa/KKT), **ESI ANAD multivariate algebra** (ACP/PCA eigenvalues, AFD $V^{-1}E$, ANOVA $F$-test), **ESI ML core** (SVM KKT, Naive Bayes, Trees/Boosting, Apriori/FP-Growth, Q-Learning, ROC-AUC), and **ESI TOAI** (metaheuristics).
+> **Why This Weighting Changes Your Revision Strategy (3:1 ROI Rule)**
+> 1. **Épreuve Commune — `Algorithmique et complexité` (Coeff 1 = 25%, `1h30–2h00`, Cycle Ingénieur / L–M1):** Fast foundational paper—expect **complexity recurrences / sorting/tree bounds**, **graph/flow or LP modeling**, **A\* admissibility / CSP or DP**, and **one NP-completeness proof** (plus possibly a `THP` grammar/automaton/decidability sub-question). Lock core speed on Notes `01–07` & `09` without wasting rare hours on Tier-3 breadth (`08`).
+> 2. **Épreuve de Spécialité — `Apprentissage automatique` (Coeff 3 = 75%, `2h00–3h00`, Master M1–M2):** **Worth 3× per point!** Blends **pure ESI MASD math** (Hessian convexity, GD/NAG step bounds, Projected GD/Uzawa/KKT, Proximal ISTA), **ESI ANAD multivariate algebra** (ACP/PCA eigenvalues, AFD $V^{-1}E$, ANOVA $F$-test), **ESI ML core** (Bias–Variance, SVM KKT, Naive Bayes, Trees/Boosting, Apriori/FP-Growth, Q-Learning, ROC-AUC/PR-AUC), and **ESI TOAI** (metaheuristics). With `2h00–3h00` and `Coeff 3`, every intermediate derivation earns critical partial credit!
 
 ---
 
@@ -54,9 +55,9 @@ Across the 6 recovered pre-2017 ESI Doctorat (`THL – Compilation`) + Culture G
 
 ---
 
-## 3. Track 1 Repeated Subjects (`2018–2026` ESI Exams: CRP, RO, THP, ALSDS, SFSD)
+## 3. Épreuve Commune (Coeff 1 | 25% | 1h30–2h00): Track 1 Repeated Subjects (`CRP`, `RO`, `THP`, `ALSDS`, `SFSD`)
 
-### Master Priority Table (Track 1)
+### Master Priority Table (Épreuve Commune — Cycle Ingénieur / Licence–M1 Foundations)
 
 | Rank | Module | Repeated Topic / Lesson | Observed Exam Frequency | Recurring ESI Question Archetypes | Study Note |
 | :---: | :---: | :--- | :---: | :--- | :--- |
@@ -73,9 +74,9 @@ Across the 6 recovered pre-2017 ESI Doctorat (`THL – Compilation`) + Culture G
 
 ---
 
-## 4. Track 2 Repeated Subjects (`2021–2026` ESI Exams: ML, MASD, ANAD, TOAI)
+## 4. Épreuve de Spécialité (Coeff 3 | 75% | 2h00–3h00): Track 2 Repeated Subjects (`ML`, `MASD`, `ANAD`, `TOAI`)
 
-### Master Priority Table (Track 2)
+### Master Priority Table (Épreuve de Spécialité — Master M1–M2 AI/Data Science)
 
 | Rank | Module | Repeated Topic / Lesson | Observed Exam Frequency | Recurring ESI Question Archetypes | Study Note |
 | :---: | :---: | :--- | :---: | :--- | :--- |
@@ -94,21 +95,22 @@ Across the 6 recovered pre-2017 ESI Doctorat (`THL – Compilation`) + Culture G
 
 ---
 
-## 5. Fastest 10-Day Concours Study Sequence
+## 5. Weight-Optimized 10-Day Concours Study Sequence (3:1 ROI Split)
 
 ```mermaid
 flowchart LR
-    D1["Days 1-3 Algo Core<br/>CRP Recurrences, NP Reductions, A* and CSP"] --> D2["Days 4-5 OR and Files<br/>RO Simplex/Duality, Max-Flow, SFSD B+Trees"]
-    D2 --> D3["Days 6-7 Math Opt and Stats<br/>MASD Hessian/GD/Uzawa, ANAD ACP/AFD/ANOVA"]
-    D3 --> D4["Days 8-9 ML and TOAI<br/>SVM KKT, Trees/Boosting, Q-Learning, Metrics, SA/Tabu/GA"]
-    D4 --> D5["Day 10 Timed Mocks<br/>1h30 Algo + 2h00 ML Practice Papers"]
+    D1["Days 1-2 Commune Tier 1 (Coeff 1)<br/>CRP Recurrences, A*, CSP, NP Reductions, RO Simplex & Max-Flow"] --> D2["Day 3 Commune Tier 2 (Coeff 1)<br/>DP/Greedy, SFSD B+Trees/Files, THP Grammars & Hoare"]
+    D2 --> D3["Days 4-5 Specialite Opt (Coeff 3)<br/>MASD Hessians, GD/NAG, Projected GD/Uzawa, KKT & Proximal ISTA"]
+    D3 --> D4["Days 6-7 Specialite Algebra & SVM (Coeff 3)<br/>ANAD ACP/AFD/ANOVA, OLS/Ridge/Lasso, Logistic, SVM KKT & Metrics/SLT"]
+    D4 --> D5["Days 8-9 Specialite ML & TOAI (Coeff 3)<br/>Trees/RF/AdaBoost, NB/kNN, EM/FP-Growth, DL, RL Q-Learning & Metaheuristics"]
+    D5 --> D6["Day 10 Weighted Timed Mocks<br/>1h30-2h00 Commune (25%) + 2h00-3h00 Specialite (75%)"]
 ```
 
-1. **First Lock In Guaranteed Points (80/20 Rule):** Master **MASD Hessians/GD/Uzawa**, **ANAD Normed PCA**, **RO Simplex + Max-Flow**, **CRP A* proofs & reductions**, and **ML SVM + Metrics + Q-Learning** — together these account for the majority of points in ESI's 2021–2026 finals.
-2. **Next Lock In Secondary Recurring Items:** Practice **THP Chomsky/DFA/decidability**, **SFSD $B^+$-tree I/O math**, **ML FP-Growth/Apriori + Naive Bayes + Trees**, and **TOAI Tabu/SA/GA**.
-3. **Finish Under Exam Clock:** Complete [Exam_Patterns_and_Worked_Problems_Algo_Complexity](Exam_Patterns_and_Worked_Problems_Algo_Complexity.md) in 90 minutes and [Exam_Patterns_and_Worked_Problems_Machine_Learning](Exam_Patterns_and_Worked_Problems_Machine_Learning.md) in 120 minutes without notes.
+1. **Allocate Effort By Coefficient (`~30% Commune / ~70% Spécialité`):** Because **Épreuve de Spécialité (Coeff 3)** carries **3×** the weight of **Épreuve Commune (Coeff 1)**, dedicate **Days 1–3** to locking reliable foundational speed on Track 1 (`01–07`, `09`, skipping Tier-3 `08` unless spare time remains) and invest **Days 4–9** in full symbolic & numerical mastery of Track 2 (`01–12`).
+2. **Lock In Guaranteed Points First (80/20 Rule):** Inside **Coeff 3**, prioritize **MASD Hessians/GD/Uzawa/Proximal**, **ANAD Normed ACP/AFD**, **SVM KKT**, **Bias–Variance & Metrics/AUC**, and **Q-Learning** first. Inside **Coeff 1**, prioritize **A\* proofs**, **Simplex + Max-Flow**, **NP reductions**, and **Complexity loops/recurrences** first.
+3. **Finish Under Exam Clock:** Complete [Exam_Patterns_and_Worked_Problems_Algo_Complexity](Exam_Patterns_and_Worked_Problems_Algo_Complexity.md) in **90–120 minutes** and [Exam_Patterns_and_Worked_Problems_Machine_Learning](Exam_Patterns_and_Worked_Problems_Machine_Learning.md) in **120–180 minutes** closed-book, then compute your weighted mock grade $\frac{1 \cdot S_1 + 3 \cdot S_2}{4}$.
 
 > [!TIP]
-> **Last 48-Hour Concours Sprint Order (Zero Fluff)**
-> - **Exam 1 (`1h30` — Speed Critical):** (1) Prove A* consistency $\implies$ admissibility + trace re-opening; (2) Solve one `VERTEX COVER <=p` reduction + poly-time verifier; (3) Practice Simplex sensitivity (add/delete constraint + Two-Phase) + Max-Flow residual min-cut; (4) Review $B^+$-tree capacity math + Type-0 erasing-rule trap.
-> - **Exam 2 (`2h00` — Derivation Heavy):** (1) Memorize the 3 MASD step bounds (`2/M`, `2m/M^2`, `2m/c^2`) and Sylvester principal minors; (2) Drill SVM Dual KKT + Naive Bayes posterior + Logistic Hessian; (3) Drill Normed ACP (`inertia = p`, Kaiser, $\cos^2$, `V` vs `W`) + AFD `V^{-1}E`; (4) Trace one Q-Learning tabular update + FP-Growth tree + ROC-AUC vs PR-AUC.
+> **Last 48-Hour Concours Sprint Order (Zero Fluff — Weighted 1:3)**
+> - **Épreuve Commune (`Coeff 1 — 25%`, `1h30–2h00` — Speed & Clean Execution):** (1) Prove A* consistency $\implies$ admissibility + trace re-opening; (2) Solve one `VERTEX COVER <=p` reduction + poly-time verifier; (3) Practice Simplex sensitivity (add/delete constraint + Two-Phase) + Max-Flow residual min-cut; (4) Review $B^+$-tree capacity math + Type-0 erasing-rule trap + Hoare loop invariants.
+> - **Épreuve de Spécialité (`Coeff 3 — 75%`, `2h00–3h00` — 3× Multiplier & Full Partial Credit):** (1) Memorize the 3 MASD step bounds (`2/M`, `2m/M^2`, `2m/c^2`) and Sylvester principal minors; (2) Drill SVM Dual KKT (`0 <= alpha_i <= C`) + Soft-Thresholding/MAP + Logistic Hessian; (3) Drill Normed ACP (`inertia = p`, Kaiser, $\cos^2$, `V` vs `W`) + AFD `V^{-1}E` + Bias–Variance proof; (4) Trace one Q-Learning tabular update + FP-Growth tree + AdaBoost $\alpha_t$ + ROC-AUC vs PR-AUC.

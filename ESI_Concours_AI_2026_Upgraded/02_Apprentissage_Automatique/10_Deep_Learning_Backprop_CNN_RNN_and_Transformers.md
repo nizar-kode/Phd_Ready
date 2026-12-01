@@ -22,7 +22,7 @@ status: complete
 # Deep Learning: Backpropagation, CNNs, RNNs, and Transformers
 
 > [!IMPORTANT]
-> **Exam Focus (ESI 2CS ML / `ML_Lect-ANN`)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 2 (ESI 2CS ML / `ML_Lect-ANN`, 2h00–3h00)**
 > ESI exams test Deep Learning both conceptually and computationally: **manual scalar/matrix Backpropagation traces**, **CNN output shapes, parameter counts, and receptive fields**, **Vanishing Gradient causes & fixes** (ReLU, Xavier/He init, Residual connections, LSTM gates), and **Self-Attention variance scaling** ($\sqrt{d_k}$).
 
 ## Prerequisites & Connections

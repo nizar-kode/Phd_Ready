@@ -21,7 +21,7 @@ status: complete
 # Linear Models: OLS, Ridge ($L_2$), Lasso ($L_1$), and Elastic Net
 
 > [!IMPORTANT]
-> **Exam Focus (ESI ML / ANAD / MASD)**
+> **Exam Focus — Épreuve de Spécialité, Coeff 3 | Tier 2 (ESI ML / ANAD / MASD, 2h00–3h00)**
 > Linear regression spans three ESI courses simultaneously: scalar/ANOVA derivations in **ANAD**, empirical modeling in **ML**, and closed-form / proximal gradient proofs in **MASD**. Expect exact Normal Equation matrix calculus, scalar OLS hand calculations, Ridge vs. Lasso **Bayesian MAP equivalence**, and Elastic Net optimization via **Forward–Backward proximal splitting**.
 
 ## Prerequisites & Connections

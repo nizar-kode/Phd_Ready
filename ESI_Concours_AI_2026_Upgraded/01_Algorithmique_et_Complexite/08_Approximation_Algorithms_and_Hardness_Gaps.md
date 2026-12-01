@@ -20,7 +20,7 @@ status: complete
 # Approximation Algorithms and Inapproximability Gaps
 
 > [!IMPORTANT]
-> **Exam Focus (Concours Breadth Beyond Core `CRP` / `TOAI`)**
+> **Exam Focus — Épreuve Commune, Coeff 1 | Tier 3 Breadth (Beyond Core `CRP` / `TOAI`, 1h30–2h00)**
 > When NP-hard problems lack polynomial exact algorithms (assuming $\mathbf{P} \ne \mathbf{NP}$), `CRP`/`TOAI` introduce approximate/heuristic solvers. While specific named proofs like **Christofides** and **Knapsack FPTAS** were *not* found in recent 2021–2026 `CRP`/`RO` CFs (prioritize Notes `01–07` and `09` first!), they represent standard Doctorat *Algorithmique et complexité* breadth for **provable multiplicative approximation ratios $\alpha$**, greedy-trap counterexamples, PTAS/FPTAS, and **gap reductions**.
 
 ## Prerequisites & Connections
