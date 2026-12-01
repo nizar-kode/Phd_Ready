@@ -81,9 +81,7 @@ class TestVaultValidator(unittest.TestCase):
             obsidian_note, "01_Track/01_Sample.md", stem_map
         )
         self.assertIn("> [!IMPORTANT]\n> **Exam Focus**", converted)
-        self.assertIn(
-            "[Target Proof](../02_Track/02_Target.md#my-proof-ab)", converted
-        )
+        self.assertIn("[Target Proof](../02_Track/02_Target.md#my-proof-ab)", converted)
         self.assertIn(
             "[_Master_Index_and_Graph](../_Master_Index_and_Graph.md)", converted
         )
@@ -272,8 +270,8 @@ class TestScraperUtilities(unittest.TestCase):
                 f"Unrequested module {match.group(0) if match else ''} leaked into {path.relative_to(repo_root)}",
             )
 
-
     def test_verify_vault_rejects_escaped_pipe_in_table_math(self) -> None:
+        r"""Verify table inline math rejects `|` and `\|` while allowing `\Vert`."""
         bad_body = (
             "| Col | Formula |\n"
             "| :--- | :--- |\n"

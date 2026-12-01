@@ -55,7 +55,7 @@ def github_heading_slug(heading: str) -> str:
     for ch in text:
         if ch == " ":
             out.append("-")
-        elif ch == "-" or ch == "_" or unicodedata.category(ch)[0] in ("L", "N"):
+        elif ch in {"-", "_"} or unicodedata.category(ch)[0] in ("L", "N"):
             out.append(ch)
     return "".join(out)
 
@@ -406,9 +406,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         for rel, cnt in sorted(inbound_rels.items()):
             if cnt == 0 and rel != "_Master_Index_and_Graph.md":
-                all_errors.append(
-                    f"[ORPHAN] Note {rel} has 0 inbound Markdown links"
-                )
+                all_errors.append(f"[ORPHAN] Note {rel} has 0 inbound Markdown links")
 
     print(f"Verified {len(md_files)} notes in {upgraded.name} (format={fmt})")
     if all_errors:

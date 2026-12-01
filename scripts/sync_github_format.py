@@ -37,9 +37,7 @@ def build_stem_map(vault_dir: pathlib.Path) -> dict[str, str]:
     }
 
 
-def _convert_wikilink(
-    raw: str, current_rel: str, stem_map: dict[str, str]
-) -> str:
+def _convert_wikilink(raw: str, current_rel: str, stem_map: dict[str, str]) -> str:
     """Convert a single `[[...]]` token into a relative GitHub Markdown link."""
     target_part, has_pipe, display = raw.partition("|")
     target_part = target_part.strip()
@@ -54,8 +52,14 @@ def _convert_wikilink(
         heading = ""
         slug = ""
 
-    label = display.strip() if has_pipe and display.strip() else (
-        f"{note_name} ({heading})" if note_name and heading else (heading or note_name)
+    label = (
+        display.strip()
+        if has_pipe and display.strip()
+        else (
+            f"{note_name} ({heading})"
+            if note_name and heading
+            else (heading or note_name)
+        )
     )
 
     if not note_name:
@@ -119,9 +123,7 @@ def convert_note_to_github(
                 out_lines.append(f"{prefix}**{title_clean}**")
             continue
 
-        out_lines.append(
-            _convert_line_outside_inline_code(line, current_rel, stem_map)
-        )
+        out_lines.append(_convert_line_outside_inline_code(line, current_rel, stem_map))
 
     trailing_nl = "\n" if text.endswith("\n") else ""
     return "\n".join(out_lines) + trailing_nl
@@ -161,6 +163,7 @@ def export_vault(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse CLI arguments and export an Obsidian vault to GitHub Markdown."""
     parser = argparse.ArgumentParser(
         description="Convert an Obsidian ESI vault into GitHub-native Markdown."
     )
