@@ -221,14 +221,25 @@ class TestScraperUtilities(unittest.TestCase):
             download_high_yield.want_file("UNKNOWN_MOD", "cours", "any.pdf")
         )
 
+    @staticmethod
+    def _resolve_repo_root() -> Path:
+        base_root = Path(__file__).resolve().parent.parent
+        if (base_root / "ESI_Concours_AI_2026_Upgraded").is_dir():
+            return base_root
+        candidate = base_root / "Phd_Ready"
+        if (candidate / "ESI_Concours_AI_2026_Upgraded").is_dir():
+            return candidate
+        return base_root
+
     def test_portable_paths_and_no_private_path_leaks(self) -> None:
         """Verify repo scripts use relative paths and zero local paths/usernames leak."""
-        repo_root = Path(__file__).resolve().parent.parent
+        base_root = Path(__file__).resolve().parent.parent
+        repo_root = self._resolve_repo_root()
         self.assertEqual(
             verify_vault.resolve_vault_dir([]),
-            (repo_root / "ESI_Concours_AI_2026_Upgraded").resolve(),
+            (base_root / "ESI_Concours_AI_2026_Upgraded").resolve(),
         )
-        self.assertEqual(gdrive_utils.OUT_DIR, repo_root / "_sources")
+        self.assertEqual(gdrive_utils.OUT_DIR, base_root / "_sources")
 
         forbidden_patterns = (
             re.compile(r"(?<![A-Za-z])[A-Za-z]:[/\\](?=[A-Za-z0-9_~.-])"),
@@ -236,27 +247,33 @@ class TestScraperUtilities(unittest.TestCase):
             re.compile(r"\.\.[\\/](?:PHD|Obsidian)", re.IGNORECASE),
         )
         text_exts = {".md", ".py", ".toml", ".txt", ""}
-        for path in repo_root.rglob("*"):
-            if (
-                not path.is_file()
-                or ".git" in path.parts
-                or "__pycache__" in path.parts
-                or ".ruff_cache" in path.parts
-            ):
-                continue
-            if path.suffix not in text_exts:
-                continue
-            content = path.read_text(encoding="utf-8")
-            rel = path.relative_to(repo_root)
-            for pat in forbidden_patterns:
-                self.assertIsNone(
-                    pat.search(content),
-                    f"Forbidden absolute/local path pattern {pat.pattern!r} found in {rel}",
+        scan_roots = [repo_root]
+        if repo_root != base_root and (base_root / "scripts").is_dir():
+            scan_roots.append(base_root / "scripts")
+        for scan_root in scan_roots:
+            for path in scan_root.rglob("*"):
+                if (
+                    not path.is_file()
+                    or ".git" in path.parts
+                    or "__pycache__" in path.parts
+                    or ".ruff_cache" in path.parts
+                ):
+                    continue
+                if path.suffix not in text_exts:
+                    continue
+                content = path.read_text(encoding="utf-8")
+                rel = path.relative_to(
+                    base_root if scan_root != repo_root else repo_root
                 )
+                for pat in forbidden_patterns:
+                    self.assertIsNone(
+                        pat.search(content),
+                        f"Forbidden absolute/local path pattern {pat.pattern!r} found in {rel}",
+                    )
 
     def test_repo_vault_clean_and_github_formatted(self) -> None:
         """Verify GitHub vault passes linter and excludes unrequested extra modules."""
-        repo_root = Path(__file__).resolve().parent.parent
+        repo_root = self._resolve_repo_root()
         vault_dir = repo_root / "ESI_Concours_AI_2026_Upgraded"
         self.assertEqual(
             verify_vault.main(["--vault", str(vault_dir), "--format", "github"]), 0
@@ -271,16 +288,25 @@ class TestScraperUtilities(unittest.TestCase):
             )
 
     def test_exam_structure_weights_and_durations(self) -> None:
-        """Verify two-exam weighted structure (Coeff 1 vs Coeff 3) and 28-note count."""
-        repo_root = Path(__file__).resolve().parent.parent
+        """Verify two-exam weighted structure (Coeff 1 vs Coeff 3) across all 28 notes."""
+        repo_root = self._resolve_repo_root()
         vault_dir = repo_root / "ESI_Concours_AI_2026_Upgraded"
-        md_files = list(vault_dir.rglob("*.md"))
+        md_files = sorted(vault_dir.rglob("*.md"))
         self.assertEqual(len(md_files), 28)
+
+        for path in [repo_root / "README.md", *md_files]:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(
+                text,
+                r"12h00|13h30|14h00|16h00",
+                f"Stale hardcoded exam schedule leaked into {path.relative_to(repo_root)}",
+            )
 
         for rel in (
             "README.md",
             "ESI_Concours_AI_2026_Upgraded/_Master_Index_and_Graph.md",
             "ESI_Concours_AI_2026_Upgraded/03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md",
+            "ESI_Concours_AI_2026_Upgraded/Build_Log.md",
         ):
             text = (repo_root / rel).read_text(encoding="utf-8")
             self.assertIn("Épreuve Commune", text)
@@ -290,7 +316,41 @@ class TestScraperUtilities(unittest.TestCase):
             self.assertIn("1h30", text)
             self.assertIn("2h00", text)
             self.assertIn("3h00", text)
-            self.assertNotRegex(text, r"12h00|13h30|14h00|16h00")
+
+        commune_notes = [
+            *sorted((vault_dir / "01_Algorithmique_et_Complexite").glob("*.md")),
+            vault_dir / "00_Mindmaps/Complexity_and_Algorithms_Mindmap.md",
+            vault_dir
+            / "03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Algo_Complexity.md",
+        ]
+        self.assertEqual(len(commune_notes), 11)
+        for path in commune_notes:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("Épreuve Commune", text, str(path))
+            self.assertRegex(text, r"Coeff(?:icient)?\s*1")
+            self.assertIn("1h30", text, str(path))
+            self.assertIn("2h00", text, str(path))
+
+        specialite_notes = [
+            *sorted((vault_dir / "02_Apprentissage_Automatique").glob("*.md")),
+            vault_dir / "00_Mindmaps/Machine_Learning_Theory_Mindmap.md",
+            vault_dir
+            / "03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Machine_Learning.md",
+        ]
+        self.assertEqual(len(specialite_notes), 14)
+        for path in specialite_notes:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("Épreuve de Spécialité", text, str(path))
+            self.assertRegex(text, r"Coeff(?:icient)?\s*3")
+            self.assertIn("2h00", text, str(path))
+            self.assertIn("3h00", text, str(path))
+
+        algo_drill = (
+            vault_dir
+            / "03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Algo_Complexity.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn(r"20k + 10 \le 8192", algo_drill)
+        self.assertNotIn(r"20k + 8 \le 8192", algo_drill)
 
     def test_verify_vault_rejects_escaped_pipe_in_table_math(self) -> None:
         r"""Verify table inline math rejects `|` and `\|` while allowing `\Vert`."""

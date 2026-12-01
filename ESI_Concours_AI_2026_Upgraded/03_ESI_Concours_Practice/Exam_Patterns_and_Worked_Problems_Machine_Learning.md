@@ -20,7 +20,7 @@ status: complete
 > [!NOTE]
 > **How to Use This Drill Sheet (Advanced Master / Option-Specific M1–M2)**
 > - **Exam Weight & Role:** **Coefficient 3 (75% of total score — 3× multiplier)**. Every extra point gained here moves your final ranking three times faster than Épreuve Commune; write every intermediate derivative, eigenvalue, and KKT step explicitly for maximum partial credit!
-> - **Time-Window Pacing (`2h00` vs. `3h00`):** Solve all 4 core derivations below in **120 minutes** (`30 min` each) without notes. If your exam lasts **2h30–3h00** (`150–180 min`), use the remaining `30–60 min` to double-check matrix/Hessian algebra via the **Pre-Submission Sanity Checklist** and drill the additional **Closed-Book Specialty Recall Drills** below.
+> - **Time-Window Pacing (`2h00` vs. `3h00`):** Solve all 4 core derivations below in **120 minutes** (`30 min` each) without notes. During timed mock practice for a **2h30–3h00** (`150–180 min`) exam, add the **Closed-Book Specialty Recall Drills** below; on exam day, reserve the final minutes to verify matrix/Hessian algebra and constraints via the **Pre-Submission Sanity Checklist**.
 
 ## Navigation
 - [Master Index](../_Master_Index_and_Graph.md) | [Repeated Topics Analysis](Concours_Repeated_Topics_Analysis.md) | [ML Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
@@ -124,6 +124,6 @@ For a **2h00–3h00** M1–M2 specialty exam, test yourself closed-book on these
 
 > [!TIP]
 > **Pre-Submission 3-Minute Sanity Checklist (Épreuve de Spécialité — Coeff 3)**
-> - **MASD Optimization:** Did you check Hessian symmetry + Sylvester principal minors ($\Delta_k > 0$), and use the right denominator ($2/M$ unconstrained/convex PGD, $2m/M^2$ strongly convex PGD, $2m/c^2$ Uzawa)?
+> - **MASD Optimization:** Did you check Hessian symmetry + Sylvester principal minors ($\Delta_k > 0$), and use the right step bound ($2/M$ unconstrained/convex PGD, $2m/M^2$ strongly convex PGD, $2m/c^2$ Uzawa)?
 > - **SVM & KKT:** Did you check $\sum \alpha_i y_i = 0$, $0 \le \alpha_i \le C$, complementary slackness for every point, and sign of $b$ in $y_i(w^T x_i + b) \ge 1 - \xi_i$?
 > - **Probabilities & ACP/ANAD:** Do posterior/EM weights sum to $1$, do PCA eigenvalues sum to $\operatorname{tr}(V)$ (or $p$ for normed ACP), and did you avoid train/CV data leakage (fit scaler/PCA/SMOTE inside each training fold only)?

@@ -72,7 +72,7 @@ graph TD
 
 > [!NOTE]
 > **How to Use This Study Vault (9 Target ESI Modules Only)**
-> All content stays strictly scoped to the existing 9 ESI modules (`CRP`, `RO`, `THP`, `ALSDS`, `SFSD` and `ML`, `MASD`, `ANAD`, `TOAI`). Start with [Repeated Subjects & Lessons Analysis (2006–2026)](03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md) for empirical topic frequency and weight-optimized pacing, read each topic's **Big Picture & Intuitive Mental Model** first, then lock in the formal proofs and worked exam drills.
+> All content stays strictly scoped to the existing 9 ESI modules (`CRP`, `RO`, `THP`, `ALSDS`, `SFSD` and `ML`, `MASD`, `ANAD`, `TOAI`). Start with [Repeated Subjects & Lessons Analysis (2006–2026)](03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md) for empirical topic frequency and weight-optimized pacing, read each topic's **Big Picture & Intuitive Mental Model** first, then lock in the formal proofs and worked exam drills. Priority tiers reflect empirical frequency in [Concours_Repeated_Topics_Analysis](03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md): **Tier 1** = top recurring core (`4/4` to `6/6`), **Tier 2** = regular secondary core, **Tier 3** = breadth.
 
 ---
 
