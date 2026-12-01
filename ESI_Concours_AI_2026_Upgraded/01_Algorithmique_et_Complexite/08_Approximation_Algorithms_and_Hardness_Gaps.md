@@ -20,8 +20,8 @@ status: complete
 # Approximation Algorithms and Inapproximability Gaps
 
 > [!IMPORTANT]
-> **Exam Focus (ESI Concours / CRP / TOAI)**
-> Because NP-hard optimization problems lack polynomial exact algorithms (assuming $\mathbf{P} \ne \mathbf{NP}$), ESI exams expect you to know how to design polynomial-time algorithms with **provable multiplicative approximation ratios $\alpha$**, prove why greedy traps fail, construct PTAS/FPTAS schemes, and prove **hardness of approximation** via gap reductions.
+> **Exam Focus (Concours Breadth Beyond Core `CRP` / `TOAI`)**
+> When NP-hard problems lack polynomial exact algorithms (assuming $\mathbf{P} \ne \mathbf{NP}$), `CRP`/`TOAI` introduce approximate/heuristic solvers. While specific named proofs like **Christofides** and **Knapsack FPTAS** were *not* found in recent 2021–2026 `CRP`/`RO` CFs (prioritize Notes `01–07` and `09` first!), they represent standard Doctorat *Algorithmique et complexité* breadth for **provable multiplicative approximation ratios $\alpha$**, greedy-trap counterexamples, PTAS/FPTAS, and **gap reductions**.
 
 ## Prerequisites & Connections
 - [Dynamic Programming & 0/1 Knapsack](03_Dynamic_Programming_and_Greedy_Proofs.md)

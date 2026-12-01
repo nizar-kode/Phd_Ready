@@ -102,6 +102,10 @@ This partitions all training points into three exact regimes:
    *(In practice, average $b$ over all $i$ with $0 < \alpha_i < C$ for numerical stability.)*
 3. **$\alpha_i = C$ (Bounded Support Vectors):** $\mu_i = 0$, so $\xi_i \ge 0$ and $y_i(w^T x_i + b) = 1 - \xi_i \le 1$ (inside margin or misclassified).
 
+> [!TIP]
+> **Geometric Sanity Check for `2CS-SID` SVM Questions**
+> Think of $C$ as your budget for slack violations: **non-SVs ($\alpha_i=0$)** stay strictly outside the gutter ($\ge 1$); **free SVs ($0 < \alpha_i < C$)** sit *right on the gutter edge ($=1$)* so they uniquely anchor the hyperplane offset $b$; **bounded SVs ($\alpha_i = C$)** either sit inside the margin ($0 < \xi_i < 1$, correctly classified) or on the wrong side ($\xi_i \ge 1$, misclassified).
+
 ---
 
 ## 4. The Kernel Trick & Mercer's Theorem
@@ -119,7 +123,7 @@ $$\forall c \in \mathbb{R}^n,\quad c^T G c = \sum_{i=1}^n \sum_{j=1}^n c_i c_j K
 | :--- | :--- | :--- |
 | **Linear** | $x^T z$ | $\phi(x) = x$ |
 | **Polynomial** | $(x^T z + c)^d,\ c \ge 0$ | Dimension $\binom{n + d}{d}$ monomials |
-| **RBF / Gaussian** | $\exp(-\gamma \|x - z\|_2^2),\ \gamma > 0$ | **Infinite-dimensional $\mathcal{H}$!** High $\gamma \implies$ local/overfitting; Low $\gamma \implies$ smooth/underfitting |
+| **RBF / Gaussian** | $\exp(-\gamma \Vert x - z \Vert_2^2),\ \gamma > 0$ | **Infinite-dimensional $\mathcal{H}$!** High $\gamma \implies$ local/overfitting; Low $\gamma \implies$ smooth/underfitting |
 
 *Proof that RBF corresponds to an infinite-dimensional $\phi$ (for 1D, $\gamma=1/2$):*
 $$e^{-\frac{1}{2}(x-z)^2} = e^{-x^2/2} e^{-z^2/2} e^{xz} = e^{-x^2/2} e^{-z^2/2} \sum_{k=0}^\infty \frac{x^k z^k}{k!} = \langle \phi(x), \phi(z) \rangle, \quad \phi_k(x) = e^{-x^2/2}\frac{x^k}{\sqrt{k!}}$$

@@ -95,6 +95,10 @@ Given input tensor $H_{\text{in}} \times W_{\text{in}} \times C_{\text{in}}$, $K
    $$r_\ell = r_{\ell-1} + (F_\ell - 1)\cdot j_{\ell-1}$$
    *(E.g., two stacked $3\times 3$ stride-1 convs have $r_2 = 1 + 2 + 2 = 5$ — identical receptive field to one $5\times 5$ conv, but with $2(9C^2) = 18C^2 < 25C^2$ parameters and double non-linearity!)*
 
+> [!NOTE]
+> **Worked CNN Shape & Parameter Sanity Check**
+> Take RGB input $32 \times 32 \times 3$ into $K = 6$ filters of size $5 \times 5$ with $P = 0, S = 1$: output size is $(\lfloor (32 - 5 + 0)/1 \rfloor + 1) = 28 \implies 28 \times 28 \times 6$, with $6 \times (5 \cdot 5 \cdot 3 + 1) = 456$ trainable parameters!
+
 ---
 
 ## 4. Recurrent Neural Networks (RNN / LSTM / GRU) & Transformers

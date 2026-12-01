@@ -133,11 +133,10 @@ def check_latex(body: str) -> list[str]:
         if stripped.startswith("|"):
             if "$$" in stripped:
                 errs.append(f"Display math $$ inside table on line {lineno}")
-            no_esc = line.replace(r"\|", "")
-            for match in re.finditer(r"\$([^$\n]+)\$", no_esc):
+            for match in re.finditer(r"\$([^$\n]+)\$", line):
                 if "|" in match.group(1):
                     errs.append(
-                        f"Unescaped '|' inside table math on line {lineno}: {match.group(0)}"
+                        f"Pipe '|' or '\\|' inside table math on line {lineno} breaks GFM rendering (use \\Vert, \\mid, or \\lvert/\\rvert): {match.group(0)}"
                     )
         if in_dd and in_callout and not stripped.startswith(">"):
             errs.append(f"Multiline $$ breaks callout prefix on line {lineno}")

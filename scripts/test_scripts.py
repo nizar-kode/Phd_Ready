@@ -273,5 +273,27 @@ class TestScraperUtilities(unittest.TestCase):
             )
 
 
+    def test_verify_vault_rejects_escaped_pipe_in_table_math(self) -> None:
+        bad_body = (
+            "| Col | Formula |\n"
+            "| :--- | :--- |\n"
+            r"| KL | $\text{KL}(P \| Q)$ |"
+            "\n"
+        )
+        errs = verify_vault.check_latex(bad_body)
+        self.assertTrue(
+            any("GFM rendering" in err for err in errs),
+            f"Expected table pipe error for '\\|', got: {errs}",
+        )
+
+        good_body = (
+            "| Col | Formula |\n"
+            "| :--- | :--- |\n"
+            r"| KL | $\text{KL}(P \Vert Q)$ |"
+            "\n"
+        )
+        self.assertEqual(verify_vault.check_latex(good_body), [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

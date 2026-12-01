@@ -105,11 +105,12 @@ $$f^* = \bigsqcup_{k=0}^{\infty} \tau^k(\bot)$$
 | **0** | Recursively Enumerable (RE) | $\alpha \to \beta$ (unrestricted) | Turing Machine (TM) | Closed under union, intersection; **NOT** complement! |
 
 > [!TIP]
-> **Top 4 Historical ESI `THP` & Doctorat Concours Traps**
-> 1. **Grammar Type $\ne$ Language Type:** A language's *type* is the **highest** Chomsky type of *any* grammar generating it. A Type 2 (CFG) grammar such as $S \to aS \mid a$ or $S \to Sa \mid a$ still generates a Regular (Type 3) language (`a+`), whereas $L = \{a^n b^n\}$ has no Type 3 grammar at all!
-> 2. **CFG Ambiguity:** A grammar is *ambiguous* if at least one word admits $\ge 2$ distinct parse trees (e.g., dangling `if-else` or $E \to E+E \mid E*E \mid id$). Some languages (like $\{a^i b^j c^k \mid i \ne j \text{ or } i \ne k\}$) are *inherently ambiguous* (`ESI 2006/2014`).
-> 3. **DFA Minimization & Complement:** Always **complete** a DFA (add sink state) *before* taking its complement by flipping accepting/non-accepting states! Minimize via partition refinement: start with $\{F, Q \setminus F\}$ and split states whose transitions land in different blocks.
-> 4. **Regex $\leftrightarrow$ Automaton & Reversal:** To get $E^R$ (mirror language), reverse all concatenations and arrows inside the regex/NFA and swap start $\leftrightarrow$ final states.
+> **Top 5 Historical ESI `THP` & Doctorat Concours Traps**
+> 1. **Grammar Type $\ne$ Language Type:** A language's *type* is the **highest** Chomsky type of *any* grammar generating it. A Type 2 (CFG) grammar such as $S \to SSS \mid a \mid ab$ (`ESI 2016`) or $S \to aS \mid a$ still generates a Regular (Type 3) language (`(a+ab)+` / `a+`), whereas $L = \{a^n b^n\}$ has no Type 3 grammar at all!
+> 2. **Type-0 Erasing-Rule Trap (`ESI 2014/2015`):** A grammar with a non-monotone shrinking rule such as $aA_4b \to \varepsilon$ (`2014`) or even an unreachable rule $aF \to \varepsilon$ (`2015`) violates $|u| \le |v|$, so **the grammar is Type 0**—even if the language it generates turns out to be Type 2 or Type 1! *(Only $S \to \varepsilon$ with $S$ absent from all RHSs is allowed cleanly in Type 1.)*
+> 3. **CFG Ambiguity:** A grammar is *ambiguous* if at least one word admits $\ge 2$ distinct parse trees (e.g., dangling `if-else` in `ESI 2008/2014`, or $E \to E+E \mid E*E \mid id$ in `ESI 2015`). Some languages (like $\{a^i b^j c^k \mid i \ne j \text{ or } i \ne k\}$, `ESI 2015 Exo 6`) are *inherently ambiguous* (every CFG for them is ambiguous).
+> 4. **DFA Minimization & Complement:** Always **complete** a DFA (add sink state) *before* taking its complement by flipping accepting/non-accepting states! Minimize via partition refinement: start with $\{F, Q \setminus F\}$ and split states whose transitions land in different blocks.
+> 5. **Regex $\leftrightarrow$ Automaton & Reversal:** To get $E^R$ (mirror language), reverse all concatenations and arrows inside the regex/NFA and swap start $\leftrightarrow$ final states (`ESI 2015 Exo 15`).
 
 ### B. Decidability, Primitive Recursive Functions, and Rice's Theorem
 - **Primitive Recursive (PR) Functions (`ESI 1CS THP`):** Built from zero $Z(x)=0$, successor $S(x)=x+1$, and projections $P_i^n$ using *composition* and *primitive recursion* (bounded loops only!). Every PR function is total and decidable, **but not all total computable functions are PR** (e.g., **Ackermann's function** $A(m,n)$ grows faster than any PR function, yet is Turing-computable!).

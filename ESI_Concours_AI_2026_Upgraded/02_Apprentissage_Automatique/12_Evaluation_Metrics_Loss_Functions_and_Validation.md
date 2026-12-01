@@ -94,7 +94,7 @@ Let $e = \hat{y} - y$ denote the prediction residual for regression, and $z \in 
 | **Log-Loss / BCE** | $-[y\ln\sigma(z) + (1-y)\ln(1-\sigma(z))]$ | $\sigma(z) - y$ | Convex, probabilistic calibration, smooth surrogate of 0–1 loss |
 | **Hinge (SVM)** | $\max(0,\; 1 - y z),\ y \in \{\pm 1\}$ | $-y$ if $yz < 1$, else $0$ ($yz > 1$) | Sparse support vectors ($0$ loss for $yz \ge 1$); non-smooth at $yz=1$ |
 | **Exponential (AdaBoost)** | $\exp(-y z),\ y \in \{\pm 1\}$ | $-y\exp(-y z)$ | Very sensitive to mislabeled outliers ($e^{+\lvert z \rvert}$ explosion!) |
-| **KL Divergence** | $\sum_k p_k \ln\frac{p_k}{q_k} = H(p, q) - H(p)$ | $\nabla_q: -p_k / q_k$ | Asymmetric ($\text{KL}(P \| Q) \ne \text{KL}(Q \| P)$), $\ge 0$ by Jensen/Gibbs' inequality |
+| **KL Divergence** | $\sum_k p_k \ln\frac{p_k}{q_k} = H(p, q) - H(p)$ | $\nabla_q: -p_k / q_k$ | Asymmetric ($\text{KL}(P \Vert Q) \ne \text{KL}(Q \Vert P)$), $\ge 0$ by Jensen/Gibbs' inequality |
 
 - **Exact Piecewise Huber Loss ($e = \hat{y} - y$, threshold $\delta > 0$):**
   $$L_\delta(e) = \begin{cases} \frac{1}{2}e^2 & \text{if } |e| \le \delta \\ \delta\left(|e| - \frac{\delta}{2}\right) & \text{if } |e| > \delta \end{cases}, \qquad \frac{\partial L_\delta}{\partial \hat{y}} = \begin{cases} e & \text{if } |e| \le \delta \\ \delta \operatorname{sign}(e) & \text{if } |e| > \delta \end{cases}$$

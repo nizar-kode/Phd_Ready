@@ -62,7 +62,9 @@ $$z = c_B^T B^{-1} b + \underbrace{(c_N^T - c_B^T B^{-1} N)}_{\bar{c}_N^T \text{
 > [!TIP]
 > **`1CS RO` Exam Shortcuts (`2023–2026` Final Blueprint)**
 > - **Infinite / Multiple Optimal Solutions:** At optimality ($\bar{c}_j \le 0$ for all non-basic $j$), if some **non-basic variable** has reduced cost $\bar{c}_j = 0$, pivoting it in yields another optimal BFS—and any convex combination $\lambda x^{*(1)} + (1-\lambda) x^{*(2)}$ ($\lambda \in [0,1]$) is optimal!
-> - **Adding a Constraint Without Re-Running Simplex:** Check if the optimal point $x^*$ of $(P)$ already satisfies the new constraint $a_{m+1}^T x \le b_{m+1}$. If **yes**, $x^*$ remains optimal for $(P')$! Just append the slack row and zero out basic variable entries in that row by subtracting multiples of pivot rows. If **no**, run Dual Simplex (or check infeasibility).
+> - **Adding a Constraint Without Re-Running Simplex (`2023–2026`):** Check if the optimal point $x^*$ of $(P)$ already satisfies the new constraint $a_{m+1}^T x \le b_{m+1}$. If **yes**, $x^*$ remains optimal for $(P')$! Append the slack row and eliminate basic variables from it using pivot rows. If **no**, substitute basic variables to get a negative RHS (`b' < 0`) and apply **Dual Simplex** (or prove infeasibility).
+> - **Deleting a Constraint Without Re-Running Simplex (`2024–2025`):** If the deleted constraint $i$ had a **basic slack $s_i^* > 0$** (non-binding!), removing its row and slack column leaves the remaining BFS feasible and optimal ($\bar{c}_j \le 0$ unchanged). If $s_i$ was **non-basic** (binding constraint, $\bar{c}_{s_i} < 0$), removing $s_i \ge 0$ frees the objective to improve further—check unboundedness or pivot from the relaxed tableau!
+> - **Reading Dual Optimum Directly (`2022–2023`):** For canonical $\max c^T x \text{ s.t. } Ax \le b, x \ge 0$, the dual optimum $y_i^*$ is simply **$-\bar{c}_{s_i} \ge 0$** (negated reduced cost of slack $s_i$) in the final Primal Simplex objective row!
 
 ### Artificial Variables (Two-Phase & Big-M)
 When no obvious feasible basis exists (e.g., $\ge$ or $=$ constraints with $b_i > 0$):

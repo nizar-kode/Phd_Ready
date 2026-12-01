@@ -37,7 +37,7 @@ status: complete
 > Think of convex optimization as walking downhill inside a **single bowl**:
 > - **Convexity ($\nabla^2 f \succeq 0$)** guarantees there are *no fake local minima*—any flat spot is globally optimal.
 > - **Strong Convexity ($\lambda_{\min}(\nabla^2 f) \ge m > 0$)** guarantees the bowl curves steeply enough everywhere that a **unique** minimum exists and Gradient Descent shrinks error geometrically ($O(\rho^k)$).
-> - **$L$-Smoothness ($\lambda_{\max}(\nabla^2 f) \le M$)** limits how sharply the terrain bends, so step size $\tau < 2/M$ never overshoots the opposite wall of the valley!
+> - **$L$-Smoothness ($L \equiv M$ in `MASD`, $\lambda_{\max}(\nabla^2 f) \le L$)** limits how sharply the terrain bends, so step size $\tau < 2/L$ (written $2/M$ in ESI `MASD`) never overshoots the opposite wall of the valley!
 > - **Constrained Optimization (Projected GD & Uzawa):** When confined inside a fenced set $K$, either take a step and project straight back onto the fence ($\Pi_K$), or let Lagrange multipliers (*dual prices*) push you back inside (**Uzawa**).
 
 ---
@@ -127,6 +127,7 @@ Under differentiability and regularity (LICQ or Slater's condition), $(x^*, \alp
    *(Either constraint $g_i$ is active $g_i(x^*)=0$, or its multiplier $\alpha_i^* = 0$!)*
 
 ### Algorithmic Methods for Constrained & Non-Smooth Convex Problems (ESI MASD)
+*(Notation bridge: French `MASD` polycopiés denote the Lipschitz gradient smoothness constant by **$M$** instead of **$L$**, i.e., $M \equiv L = \lambda_{\max}(\nabla^2 f)$.)*
 1. **Projected Gradient Descent (DGFP)** ($\min_{x \in K} f(x)$ for non-empty closed convex $K$):
    $$x^{(k+1)} = \Pi_K\big(x^{(k)} - \tau \nabla f(x^{(k)})\big)$$
    where $\Pi_K(y) = \arg\min_{z \in K} \|z - y\|_2^2$ is the Euclidean projection ($1$-Lipschitz / non-expansive!).
@@ -138,10 +139,11 @@ Under differentiability and regularity (LICQ or Slater's condition), $(x^*, \alp
    \lambda^{(k+1)} &= \max\!\big(0,\; \lambda^{(k)} + \tau G(x^{(k)})\big)
    \end{aligned}$$
    When $G$ is $c$-Lipschitz (for affine constraints $Ax \le b$, $c = \|A\|_2 = \sqrt{\rho(A^T A)}$) and active gradients $\{\nabla g_j(x^*)\}$ are linearly independent, dual gradient $\nabla q(\lambda) = G(x_\lambda)$ is $\frac{c^2}{m}$-Lipschitz, so Uzawa converges to the saddle point $(x^*, \lambda^*)$ for **$\tau \in \left(0, \frac{2m}{c^2}\right)$**!
-3. **Proximal Gradient (Forward-Backward / ISTA):** For $\min_x \phi(x) + h(x)$ where $\phi$ is convex $L$-smooth and $h$ is proper convex closed (possibly non-smooth, like $h(x) = \lambda \|x\|_1$):
+3. **Proximal Gradient (Forward-Backward / ISTA):** For $\min_x \phi(x) + h(x)$ where $\phi$ is convex $L$-smooth ($M$-smooth in `MASD`) and $h$ is proper convex closed (possibly non-smooth, like $h(x) = \lambda \|x\|_1$):
    $$x^{(k+1)} = \text{prox}_{\tau h}\big(x^{(k)} - \tau \nabla \phi(x^{(k)})\big), \qquad \text{prox}_{\tau h}(y) = \arg\min_z \left(h(z) + \frac{1}{2\tau}\|z - y\|_2^2\right)$$
    Converges for $\tau \in (0, 2/L)$! For $h(x) = \lambda \|x\|_1$, $\text{prox}_{\tau h}$ is the closed-form **soft-thresholding operator**:
    $$\big(\text{prox}_{\tau \lambda \|\cdot\|_1}(y)\big)_j = \operatorname{sign}(y_j)\max(0,\; |y_j| - \tau \lambda)$$
+   *(Intuition: if the gradient step lands in $[-\tau\lambda, +\tau\lambda]$, the smooth pull is weaker than the $L_1$ kink slope $\lambda$ at $0$, so the coordinate snaps **strictly to $0$**; larger coordinates shrink toward $0$ by $\tau\lambda$!)*
 
 > [!TIP]
 > **`ESI MASD` Full-Marks Checklist (2021–2026 Finals)**

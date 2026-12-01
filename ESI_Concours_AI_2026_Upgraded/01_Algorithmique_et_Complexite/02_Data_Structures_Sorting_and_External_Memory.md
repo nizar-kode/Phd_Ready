@@ -174,10 +174,10 @@ $$n \ge 1 + 2(d-1)\sum_{i=0}^{h-2} d^i = 2 d^{h-1} - 1 \implies h \le 1 + \log_d
 
 > [!NOTE]
 > **Worked ESI Exam Calculation (`SFSD 2025–2026` Final Blueprint)**
-> Suppose block size $= 8192$ B, key $= 12$ B, pointer $= 8$ B, header `nb` $= 2$ B, and $800{,}000$ records live in a $B^+$-tree at $60\%$ leaf fill:
+> Suppose block size $= 8192$ B, key $= 12$ B, child/record pointer $= 8$ B, header `nb` $= 2$ B, and $800{,}000$ records live in a $B^+$-tree at $60\%$ leaf fill:
 > 1. **Internal node max keys $k$:** $k \cdot 12 + (k+1)\cdot 8 + 2 \le 8192 \implies 20k \le 8182 \implies k = 409$ keys, order $m = 410$.
-> 2. **Leaves needed at $60\%$ fill:** $\lfloor 409 \times 0.6 \rfloor = 245$ entries/leaf $\implies \lceil 800{,}000 / 245 \rceil = 3266$ leaves.
-> 3. **Minimum height (full internal nodes):** Each internal node fans out $410$, so $410^2 = 168{,}100 > 3266 \implies$ root + 1 internal level + leaves = **$h = 3$ levels**!
+> 2. **Leaf capacity $k'$ & leaves needed at $60\%$ fill:** Each leaf entry stores a `(key, record-ptr)` pair ($12 + 8$ B) plus `nb` ($2$ B) and next-leaf pointer ($8$ B): $20k' + 10 \le 8192 \implies k' = 409$ entries/leaf. At $60\%$ fill: $\lfloor 409 \times 0.6 \rfloor = 245$ entries/leaf $\implies \lceil 800{,}000 / 245 \rceil = 3266$ leaves.
+> 3. **Minimum height (full internal nodes):** Each internal node fans out $410$, so $410^2 = 168{,}100 > 3266 \implies$ root + 1 internal level + leaves = **$h = 3$ node levels** (edge depth $H = 2$).
 
 ---
 
