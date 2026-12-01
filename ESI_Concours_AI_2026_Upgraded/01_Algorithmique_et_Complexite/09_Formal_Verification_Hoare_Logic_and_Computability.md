@@ -1,0 +1,105 @@
+---
+title: Formal Verification (Hoare Logic), Computability, and Prolog Resolution
+aliases:
+  - Hoare Logic
+  - Loop Invariants
+  - Computability
+  - Halting Problem
+  - Prolog Unification
+tags:
+  - algo-complexity
+  - hoare-logic
+  - computability
+  - thp
+  - crp
+  - esi-concours
+module: CRP / TPGO / THP
+importance: high
+status: complete
+---
+
+# Formal Verification (Hoare Logic), Computability, and Prolog
+
+> [!abstract] Exam Focus (ESI 2CS CRP / TPGO / 1CS THP)
+> Unlike generic CS curricula, ESI's **CRP** and **TPGO** modules heavily test **Hoare Logic $\{E\}\,P\,\{S\}$ formal proofs**, **Fixed-Point Semantics** of recursion, and **Prolog SLD-resolution**, while **THP** covers **Chomsky Hierarchy, Pumping Lemma, and Undecidability**. Do not overlook these—they regularly account for 25–40% of ESI CRP exams!
+
+## Prerequisites & Connections
+- [[01_Asymptotic_Analysis_Recurrences_and_Amortized|Recursion Complexity & Substitution]]
+- [[06_State_Space_Search_AStar_Games_and_CSP|CSP & Logic Search in Prolog]]
+- [[07_Complexity_Classes_Reductions_and_NP_Completeness|Turing Machines & P/NP]]
+
+---
+
+## 1. Hoare Logic (Logique de Hoare — Program Verification)
+
+A **Hoare Triple** $E \{ P \} S$ (or $\{E\}\,P\,\{S\}$) expresses a correctness specification:
+- **Partial Correctness (*Calcul partiel*):** Whenever precondition $E$ holds before executing $P$, **if $P$ terminates**, then postcondition $S$ holds upon termination. *(Note: an infinite loop `while (1=1) x := x` partially satisfies `E {P} S` for ANY $E, S$! — tested in ESI CRP 2022–2023!)*
+- **Total Correctness (*Calcul exact / total*):** Partial correctness **plus** guaranteed termination ($P$ halts on every input satisfying $E$).
+
+### Axioms & Inference Rules (ESI CRP / TPGO Standard Notation)
+
+1. **Assignment Axiom (`AFF`):**
+   $$S[x \leftarrow e]\; \{\, x \leftarrow e \,\}\; S$$
+   *(Substitute $e$ for every free occurrence of $x$ in $S$.)*
+2. **Consequence Rules (`IMP1` / `IMP2`):**
+   $$\frac{E \implies E',\quad E' \{P\} S}{E \{P\} S} \;\text{(IMP1)} \qquad \frac{E \{P\} S',\quad S' \implies S}{E \{P\} S} \;\text{(IMP2)}$$
+3. **Composition Rule (`SEQ`):**
+   $$\frac{E \{P_1\} F,\quad F \{P_2\} S}{E \{\, P_1 ; P_2 \,\} S}$$
+4. **Conditional Rules (`CND1` / `CND2`):**
+   $$\frac{(E \land B) \{P_1\} S,\quad (E \land \neg B) \{P_2\} S}{E \{\,\text{SI } B \text{ ALORS } P_1 \text{ SINON } P_2 \,\} S} \;\text{(CND2)}$$
+   $$\frac{(E \land B) \{P_1\} S,\quad (E \land \neg B) \implies S}{E \{\,\text{SI } B \text{ ALORS } P_1 \,\} S} \;\text{(CND1)}$$
+5. **While Loop Rule (`ITE` — Partial Correctness with Loop Invariant $I$):**
+   $$\frac{(I \land B)\; \{P\}\; I}{I\; \{\,\text{TQ } B \text{ FAIRE } P \text{ FTQ}\,\}\; (I \land \neg B)}$$
+   To prove $E \{\,\text{TQ } B \text{ FAIRE } P \text{ FTQ}\,\} S$, find a **loop invariant** $I$ satisfying:
+   - **Initialization (`IMP1`):** $E \implies I$
+   - **Maintenance (`ITE`):** $(I \land B) \{P\} I$
+   - **Exit (`IMP2`):** $(I \land \neg B) \implies S$
+   - **Termination (for Total Correctness):** Define an integer **loop variant** $V \in \mathbb{Z}$ such that $(I \land B) \implies V \ge 0$ and each iteration strictly decreases $V$ ($V_{\text{new}} < V_{\text{old}}$).
+
+### Worked ESI Exam Proof: Integer Division / Exponentiation
+Prove $\{n \ge 0\}\;\; p \leftarrow 1;\; k \leftarrow 0;\;\; \text{TQ } (k < n)\; (p \leftarrow p \cdot x;\; k \leftarrow k + 1)\; \text{FTQ} \;\; \{p = x^n\}$:
+1. Choose invariant $I \equiv (p = x^k \land 0 \le k \le n)$ and variant $V = n - k$.
+2. **Initialization:** $(n \ge 0) \implies (1 = x^0 \land 0 \le 0 \le n)$ via two `AFF` steps.
+3. **Maintenance:** $(I \land k < n) \implies (p \cdot x = x^{k+1} \land 0 \le k + 1 \le n)$, which by `AFF` + `SEQ` yields $I$ after $(p \leftarrow p \cdot x;\; k \leftarrow k+1)$.
+4. **Termination:** $k < n \implies V = n - k > 0$ and $k \leftarrow k+1$ strictly decreases $V$ by $1$ each step.
+5. **Exit:** $(I \land \neg(k < n)) \equiv (p = x^k \land 0 \le k \le n \land k \ge n) \implies (k = n \land p = x^n) \implies (p = x^n)$. $\blacksquare$
+
+---
+
+## 2. Fixed-Point Semantics of Recursive Programs (TPGO)
+
+A recursive definition $f = \tau(f)$ defines a functional operator $\tau$ on partial functions ordered by domain extension ($g \sqsubseteq h$ iff $\text{dom}(g) \subseteq \text{dom}(h)$ and $g = h$ on $\text{dom}(g)$), with bottom element $\bot$ (the everywhere-undefined function).
+By **Kleene's Fixed-Point Theorem**, for any continuous functional $\tau$, the **least fixed point** (exact semantics computed by the program!) is:
+$$f^* = \bigsqcup_{k=0}^{\infty} \tau^k(\bot)$$
+*Example:* $\tau(g)(n) = \text{if } n=0 \text{ then } 1 \text{ else } n \cdot g(n-1)$.
+- $\tau^0(\bot) = \emptyset$; $\tau^1(\bot) = \{0 \mapsto 1\}$; $\tau^2(\bot) = \{0 \mapsto 1, 1 \mapsto 1\}$; limit is $n!$ on all $n \ge 0$.
+
+---
+
+## 3. Computability, Undecidability, and Formal Languages (THP)
+
+### A. Chomsky Hierarchy & Automata Equivalence
+
+| Type | Language Class | Grammar Production Form | Recognizing Automaton | Closure Failures / Pumping |
+| :--- | :--- | :--- | :--- | :--- |
+| **3** | Regular | $A \to aB \mid a$ | DFA / NFA ($\epsilon$-NFA) | Closed under all Boolean ops; Pumping Lemma: $\lvert xy \rvert \le p, \lvert y \rvert \ge 1, xy^i z \in L$ |
+| **2** | Context-Free (Algébrique) | $A \to \alpha$ ($\alpha \in (V \cup \Sigma)^*$) | Pushdown Automaton (PDA) | Closed under union, concat, Kleene; **NOT** intersection or complement! |
+| **1** | Context-Sensitive | $\alpha A \beta \to \alpha \gamma \beta$ ($\lvert \gamma \rvert \ge 1$) | Linear-Bounded Automaton (LBA) | Decidable membership ($\in \mathbf{PSPACE}$) |
+| **0** | Recursively Enumerable (RE) | $\alpha \to \beta$ (unrestricted) | Turing Machine (TM) | Closed under union, intersection; **NOT** complement! |
+
+### B. Decidability, Halting Problem, and Rice's Theorem
+- **Decidable (Recursive):** TM halts on *all* inputs (accepts or rejects). Both $L$ and $\overline{L}$ are RE $\iff$ $L$ is Decidable.
+- **Semi-Decidable (RE):** TM halts and accepts if $w \in L$, may loop forever if $w \notin L$.
+- **Halting Problem ($H_{\text{TM}} = \{\langle M, w \rangle : M \text{ halts on } w\}$) is Undecidable (Diagonalization Proof):**
+  Suppose a decider $D(\langle M, w \rangle)$ decides $H_{\text{TM}}$. Construct machine $P(\langle M \rangle)$: run $D(\langle M, \langle M \rangle \rangle)$; if $D$ says `HALTS`, loop forever; if $D$ says `LOOPS`, halt! Calling $P(\langle P \rangle)$ yields $P$ halts $\iff$ $P$ loops — contradiction! $\blacksquare$
+- **Rice's Theorem:** Any **non-trivial semantic property** of the language $L(M)$ recognized by a Turing Machine (e.g., "$L(M) = \emptyset$", "$L(M)$ is regular", "$L(M) = \Sigma^*$") is **undecidable**. *(Does NOT apply to syntactic properties like "does $M$ have $\le 5$ states?")*
+
+---
+
+## 4. Logic Programming: Unification & SLD-Resolution (CRP / TPGO)
+
+Logic programs (Prolog) consist of **Horn clauses**: facts $A.$ and rules $A \leftarrow B_1, \dots, B_k.$
+Execution answers a query $\leftarrow G_1, \dots, G_m$ via **refutation by SLD-resolution**:
+1. **Unification (Robinson's MGU):** Find Most General Unifier $\sigma$ making two atoms identical ($p(x, f(y), b)$ and $\neg p(a, z, b) \implies \sigma = \{x \leftarrow a,\ z \leftarrow f(y)\}$, subject to *occurs check*: variable $x$ cannot unify with term $f(x)$).
+2. **Resolution Step:** From $(A \lor L)$ and $(\neg A' \lor M)$ where $\sigma = \text{mgu}(A, A')$, infer resolvent $(L \lor M)\sigma$ (after standardizing apart variables across clauses!).
+3. Goal succeeds iff a sequence of SLD-resolution steps derives the **empty clause $\square$** (contradiction of negated goal). Unifications accumulated along the branch instantiate output bindings!

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+_sources/
+*.pdf
+*.zip
+*.rar
+.obsidian/workspace*.json
+.DS_Store
+Thumbs.db
