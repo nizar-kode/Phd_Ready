@@ -21,15 +21,24 @@ status: complete
 
 # Convex Analysis and Optimization Theory for Machine Learning
 
-> [!abstract] Exam Focus (ESI 2CS-SID MASD / Machine Learning)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS-SID MASD / Machine Learning)**
 > ESI's **MASD** module (Pr. H. Haddadou) directly bridges functional convex optimization with ML algorithms (Ridge, Lasso, Elastic Net, Logistic Regression, SVM). Exams routinely ask you to compute Hessian eigenvalues $(\lambda_{\min}, \lambda_{\max})$, prove $m$-strong convexity and $L$-smoothness, derive exact fixed/optimal learning-rate bounds $\tau \in (0, 2/L)$, apply **KKT / Uzawa**, and write **Forward-Backward Proximal** iterations for non-smooth $L_1$ penalties!
 
 ## Prerequisites & Connections
-- [[03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net|Ridge, Lasso & Elastic Net Optimization]]
-- [[04_Logistic_Regression_Softmax_and_GLM|Logistic Regression Hessian & Newton-Raphson]]
-- [[05_Support_Vector_Machines_KKT_Dual_and_Kernels|SVM Primal-Dual & KKT Proof]]
-- [[10_Deep_Learning_Backprop_CNN_RNN_and_Transformers|SGD, Momentum & Adam in Deep Learning]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [Ridge, Lasso & Elastic Net Optimization](03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net.md)
+- [Logistic Regression Hessian & Newton-Raphson](04_Logistic_Regression_Softmax_and_GLM.md)
+- [SVM Primal-Dual & KKT Proof](05_Support_Vector_Machines_KKT_Dual_and_Kernels.md)
+- [SGD, Momentum & Adam in Deep Learning](10_Deep_Learning_Backprop_CNN_RNN_and_Transformers.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> Think of convex optimization as walking downhill inside a **single bowl**:
+> - **Convexity ($\nabla^2 f \succeq 0$)** guarantees there are *no fake local minima*—any flat spot is globally optimal.
+> - **Strong Convexity ($\lambda_{\min}(\nabla^2 f) \ge m > 0$)** guarantees the bowl curves steeply enough everywhere that a **unique** minimum exists and Gradient Descent shrinks error geometrically ($O(\rho^k)$).
+> - **$L$-Smoothness ($\lambda_{\max}(\nabla^2 f) \le M$)** limits how sharply the terrain bends, so step size $\tau < 2/M$ never overshoots the opposite wall of the valley!
+> - **Constrained Optimization (Projected GD & Uzawa):** When confined inside a fenced set $K$, either take a step and project straight back onto the fence ($\Pi_K$), or let Lagrange multipliers (*dual prices*) push you back inside (**Uzawa**).
 
 ---
 
@@ -39,7 +48,7 @@ status: complete
 - **Convex Set:** $C \subseteq \mathbb{R}^d$ is convex iff $\forall x, y \in C,\ \forall \lambda \in [0, 1],\ \lambda x + (1-\lambda)y \in C$.
 - **Convex Function:** $f: C \to \mathbb{R}$ (with convex $C$) is convex iff:
   $$f(\lambda x + (1-\lambda)y) \le \lambda f(x) + (1-\lambda)f(y) \quad \forall x, y \in C,\ \forall \lambda \in [0, 1]$$
-  **Jensen's Inequality (General):** For any convex $f$ and random variable $X$: $f(\mathbb{E}[X]) \le \mathbb{E}[f(X)]$. *(Concave $\log$: $\log \mathbb{E}[X] \ge \mathbb{E}[\log X]$ — core of the [[08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM|EM Algorithm ELBO proof]]!)*
+  **Jensen's Inequality (General):** For any convex $f$ and random variable $X$: $f(\mathbb{E}[X]) \le \mathbb{E}[f(X)]$. *(Concave $\log$: $\log \mathbb{E}[X] \ge \mathbb{E}[\log X]$ — core of the [EM Algorithm ELBO proof](08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM.md)!)*
 
 ### First- and Second-Order Characterizations ($f \in \mathcal{C}^1 / \mathcal{C}^2$)
 1. **First-order (Tangent Lower Bound):** $f$ is convex $\iff f(y) \ge f(x) + \nabla f(x)^T (y - x)\ \forall x, y$.
@@ -133,3 +142,9 @@ Under differentiability and regularity (LICQ or Slater's condition), $(x^*, \alp
    $$x^{(k+1)} = \text{prox}_{\tau h}\big(x^{(k)} - \tau \nabla \phi(x^{(k)})\big), \qquad \text{prox}_{\tau h}(y) = \arg\min_z \left(h(z) + \frac{1}{2\tau}\|z - y\|_2^2\right)$$
    Converges for $\tau \in (0, 2/L)$! For $h(x) = \lambda \|x\|_1$, $\text{prox}_{\tau h}$ is the closed-form **soft-thresholding operator**:
    $$\big(\text{prox}_{\tau \lambda \|\cdot\|_1}(y)\big)_j = \operatorname{sign}(y_j)\max(0,\; |y_j| - \tau \lambda)$$
+
+> [!TIP]
+> **`ESI MASD` Full-Marks Checklist (2021–2026 Finals)**
+> 1. **Prove $m$-Strong Convexity / $M$-Smoothness Cleanly:** Compute $\nabla^2 f(x)$. Find its eigenvalues $\lambda_1 \le \dots \le \lambda_d$ (or Sylvester's principal minors $\Delta_k > 0$ to prove positive definiteness!). Then $\nabla^2 f(x) \succeq m I$ with $m = \lambda_{\min}$ and $\|\nabla^2 f(x)\|_2 \le M = \lambda_{\max}$.
+> 2. **Prove Existence & Uniqueness:** $f$ continuous + **coercive** ($\lim_{\|x\|\to\infty} f(x) = +\infty$, implied by $m > 0$!) on non-empty closed convex $K$ guarantees existence; strict convexity ($m > 0$) guarantees **uniqueness**.
+> 3. **Do NOT Confuse Step Bounds:** Unconstrained GD / Convex Projected GD uses $\tau \in (0, 2/M)$; Strongly Convex Projected GD uses $\tau \in (0, 2m/M^2)$; Uzawa uses $\tau \in (0, 2m/c^2)$.

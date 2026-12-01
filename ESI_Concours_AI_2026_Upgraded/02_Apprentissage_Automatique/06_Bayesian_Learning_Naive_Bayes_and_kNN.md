@@ -20,13 +20,19 @@ status: complete
 
 # Bayesian Learning, Naive Bayes, and k-Nearest Neighbors
 
-> [!abstract] Exam Focus (ESI 2CS ML / Concours)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS ML / Concours)**
 > Beyond basic definitions, doctoral exams test: (1) **Bayes Optimal Decision Rule** minimizing expected 0–1 loss, (2) **MLE/MAP derivations** and **Laplace smoothing** in Naive Bayes, (3) **when Gaussian Naive Bayes collapses to a linear vs. quadratic boundary (LDA/QDA)**, and (4) **Cover–Hart asymptotic error bound** for 1-NN ($R^* \le R_{1\text{-NN}} \le 2R^*$), **Mahalanobis distance**, and the **Curse of Dimensionality**.
 
 ## Prerequisites & Connections
-- [[02_Statistical_Learning_Theory_Bias_Variance_PAC_VC|Bayes Error & Bias-Variance]]
-- [[04_Logistic_Regression_Softmax_and_GLM|Discriminative Logistic Regression vs. Generative Naive Bayes]]
-- [[09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD|LDA & Curse of Dimensionality]]
+- [Bayes Error & Bias-Variance](02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md)
+- [Discriminative Logistic Regression vs. Generative Naive Bayes](04_Logistic_Regression_Softmax_and_GLM.md)
+- [LDA & Curse of Dimensionality](09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Naive Bayes ("Conditional Independence Bet"):** Estimating a full joint table $P(x_1, \dots, x_d \mid y)$ needs exponentially many samples. Assuming features are independent *given the class $y$* collapses the joint probability into a simple product $\prod_j P(x_j \mid y)$—fast, interpretable, and surprisingly accurate with **Laplace smoothing ($+1$)** to stop any unseen feature from multiplying the whole score to zero!
+> - **$k$-NN ("Show Me Your Neighbors"):** Lazy learner (zero training cost, $O(n d)$ query cost). Fails in high dimension $d$ because every point sits on the outer shell and nearest vs. farthest distances become nearly identical (*Curse of Dimensionality*).
 
 ---
 

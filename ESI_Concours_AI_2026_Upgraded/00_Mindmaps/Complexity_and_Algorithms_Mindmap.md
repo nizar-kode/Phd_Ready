@@ -10,15 +10,16 @@ tags:
   - np-completeness
   - graph-algorithms
   - esi-concours
-module: CRP / RO / TPGO / ALSDD / SFSD
+module: CRP / RO / THP / ALSDS / SFSD
 importance: critical
 status: complete
 ---
 
 # Complexity and Algorithms: Visual Mindmap Architecture
 
-> [!tip] Navigation
-> Return to [[_Master_Index_and_Graph|Master Index]] or jump directly to [[Exam_Patterns_and_Worked_Problems_Algo_Complexity|Worked Algo & Complexity Problems]].
+> [!TIP]
+> **Navigation**
+> Return to [Master Index](../_Master_Index_and_Graph.md), inspect [Repeated Concours & Exam Topics Analysis](../03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), or jump directly to [Worked Algo & Complexity Problems](../03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Algo_Complexity.md).
 
 ---
 
@@ -180,12 +181,12 @@ graph TD
 ```
 
 ### Direct Chapter Links
-- [[01_Asymptotic_Analysis_Recurrences_and_Amortized]]
-- [[02_Data_Structures_Sorting_and_External_Memory]]
-- [[03_Dynamic_Programming_and_Greedy_Proofs]]
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows]]
-- [[05_Linear_Programming_Duality_and_Branch_and_Bound]]
-- [[06_State_Space_Search_AStar_Games_and_CSP]]
-- [[07_Complexity_Classes_Reductions_and_NP_Completeness]]
-- [[08_Approximation_Algorithms_and_Hardness_Gaps]]
-- [[09_Formal_Verification_Hoare_Logic_and_Computability]]
+- [01_Asymptotic_Analysis_Recurrences_and_Amortized](../01_Algorithmique_et_Complexite/01_Asymptotic_Analysis_Recurrences_and_Amortized.md)
+- [02_Data_Structures_Sorting_and_External_Memory](../01_Algorithmique_et_Complexite/02_Data_Structures_Sorting_and_External_Memory.md)
+- [03_Dynamic_Programming_and_Greedy_Proofs](../01_Algorithmique_et_Complexite/03_Dynamic_Programming_and_Greedy_Proofs.md)
+- [04_Graph_Algorithms_Shortest_Paths_and_Network_Flows](../01_Algorithmique_et_Complexite/04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [05_Linear_Programming_Duality_and_Branch_and_Bound](../01_Algorithmique_et_Complexite/05_Linear_Programming_Duality_and_Branch_and_Bound.md)
+- [06_State_Space_Search_AStar_Games_and_CSP](../01_Algorithmique_et_Complexite/06_State_Space_Search_AStar_Games_and_CSP.md)
+- [07_Complexity_Classes_Reductions_and_NP_Completeness](../01_Algorithmique_et_Complexite/07_Complexity_Classes_Reductions_and_NP_Completeness.md)
+- [08_Approximation_Algorithms_and_Hardness_Gaps](../01_Algorithmique_et_Complexite/08_Approximation_Algorithms_and_Hardness_Gaps.md)
+- [09_Formal_Verification_Hoare_Logic_and_Computability](../01_Algorithmique_et_Complexite/09_Formal_Verification_Hoare_Logic_and_Computability.md)

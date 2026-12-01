@@ -12,21 +12,28 @@ tags:
   - duality
   - branch-and-bound
   - esi-concours
-module: RO / OPTM / TOAI / CRP
+module: RO / TOAI / CRP
 importance: high
 status: complete
 ---
 
 # Linear Programming, Duality, and Branch and Bound
 
-> [!abstract] Exam Focus (ESI 1CS RO / 2CS OPTM & TOAI)
-> ESI Operations Research and Optimization exams test: (1) formulating real problems as LP/ILP (PL/PLNE), (2) running Simplex tableau iterations (including Big-M / Two-Phase), (3) constructing the Dual LP and applying **Weak/Strong Duality & Complementary Slackness**, and (4) executing **Branch and Bound** (Séparation et Évaluation) on ILP, 0/1 Knapsack, and TSP.
+> [!IMPORTANT]
+> **Exam Focus (ESI 1CS RO / 2CS TOAI & CRP)**
+> ESI Operations Research and Optimization exams test: (1) formulating real problems as LP/ILP (PL/PLNE), (2) running Simplex tableau iterations (including Two-Phase & deducing optimal tableaus after adding a constraint), (3) constructing the Dual LP and applying **Weak/Strong Duality & Complementary Slackness**, and (4) executing **Branch and Bound** (*Séparation et Évaluation*) on ILP, 0/1 Knapsack, and TSP.
 
 ## Prerequisites & Connections
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows|Max-Flow Min-Cut as LP Dual Pair]]
-- [[06_State_Space_Search_AStar_Games_and_CSP|Branch & Bound vs A* Search]]
-- [[07_Complexity_Classes_Reductions_and_NP_Completeness|ILP is NP-Complete whereas LP is in P]]
-- [[01_Convex_Analysis_and_Optimization_Theory|Lagrangian Duality & KKT Generalization]]
+- [Max-Flow Min-Cut as LP Dual Pair](04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [Branch & Bound vs A* Search](06_State_Space_Search_AStar_Games_and_CSP.md)
+- [ILP is NP-Complete whereas LP is in P](07_Complexity_Classes_Reductions_and_NP_Completeness.md)
+- [Lagrangian Duality & KKT Generalization](../02_Apprentissage_Automatique/01_Convex_Analysis_and_Optimization_Theory.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Simplex Geometry:** Linear constraints carve out a multi-dimensional diamond (*convex polytope*). Since the objective is flat, the best point always sits at a **corner (Basic Feasible Solution)**. Simplex starts at one corner and walks uphill along edges until no uphill direction exists!
+> - **LP Duality:** Think of the Primal as maximizing factory profit from limited resources, and the Dual as pricing each unit of resource as cheaply as possible while still matching every product's revenue. At optimality, both prices equal!
+> - **Branch & Bound (ILP):** Continuous LP is fast ($\mathbf{P}$), integer LP is $\mathbf{NP}$-hard. So drop integrality to get a fast fractional **upper bound**, branch on a fractional variable ($x_i \le \lfloor v \rfloor$ vs $x_i \ge \lceil v \rceil$), and prune any branch whose relaxed bound can't beat your best integer solution found so far!
 
 ---
 
@@ -51,6 +58,11 @@ $$z = c_B^T B^{-1} b + \underbrace{(c_N^T - c_B^T B^{-1} N)}_{\bar{c}_N^T \text{
 3. **Unboundedness Test:** Let column $d = B^{-1} A_j$. If $d_i \le 0$ for all $i = 1 \dots m$, we can increase $x_j \to +\infty$ while keeping $x_B \ge 0$ $\implies$ LP is **unbounded**.
 4. **Leaving Variable (Minimum Ratio Test):** Choose row $r \in \arg\min_{i : d_i > 0} \frac{(B^{-1}b)_i}{d_i}$ to preserve feasibility $x_B \ge 0$.
 5. **Pivot:** Update tableau via Gauss-Jordan elimination on $(r, j)$.
+
+> [!TIP]
+> **`1CS RO` Exam Shortcuts (`2023–2026` Final Blueprint)**
+> - **Infinite / Multiple Optimal Solutions:** At optimality ($\bar{c}_j \le 0$ for all non-basic $j$), if some **non-basic variable** has reduced cost $\bar{c}_j = 0$, pivoting it in yields another optimal BFS—and any convex combination $\lambda x^{*(1)} + (1-\lambda) x^{*(2)}$ ($\lambda \in [0,1]$) is optimal!
+> - **Adding a Constraint Without Re-Running Simplex:** Check if the optimal point $x^*$ of $(P)$ already satisfies the new constraint $a_{m+1}^T x \le b_{m+1}$. If **yes**, $x^*$ remains optimal for $(P')$! Just append the slack row and zero out basic variable entries in that row by subtracting multiples of pivot rows. If **no**, run Dual Simplex (or check infeasibility).
 
 ### Artificial Variables (Two-Phase & Big-M)
 When no obvious feasible basis exists (e.g., $\ge$ or $=$ constraints with $b_i > 0$):

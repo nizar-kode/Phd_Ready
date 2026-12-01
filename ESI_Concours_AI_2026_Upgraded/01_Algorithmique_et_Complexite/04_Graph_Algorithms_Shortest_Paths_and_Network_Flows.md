@@ -14,22 +14,29 @@ tags:
   - max-flow
   - mst
   - esi-concours
-module: RO / TPGO / CRP
+module: RO / CRP
 importance: critical
 status: complete
 ---
 
 # Graph Algorithms, Shortest Paths, MSTs, and Network Flows
 
-> [!abstract] Exam Focus (ESI 1CS RO / TPGO / Concours)
-> Graph problems span both **1CS RO** (Dijkstra, Bellman-Ford, Ford-Fulkerson, Kruskal, PERT/CPM, Graph Coloring) and **2CS CRP/TPGO** (BFS/DFS complexity & completeness, SCCs, structural invariants). Expect exact correctness proofs (loop invariants, cut property, augmenting paths) and step-by-step execution traces.
+> [!IMPORTANT]
+> **Exam Focus (ESI 1CS RO / 2CS CRP / Concours)**
+> Graph problems span both **1CS RO** (Dijkstra, Bellman-Ford, Ford-Fulkerson, Kruskal, PERT/CPM longest path in DAG, Graph Coloring) and **2CS CRP** (BFS/DFS complexity & completeness, SCCs, structural invariants). Expect exact correctness proofs (loop invariants, cut property, augmenting paths / bottleneck reinforcement) and step-by-step execution traces.
 
 ## Prerequisites & Connections
-- [[01_Asymptotic_Analysis_Recurrences_and_Amortized|Asymptotic Analysis & Complexity]]
-- [[02_Data_Structures_Sorting_and_External_Memory|Union-Find & Binary Heaps]]
-- [[05_Linear_Programming_Duality_and_Branch_and_Bound|LP Duality (Dual of Max-Flow is Min-Cut)]]
-- [[06_State_Space_Search_AStar_Games_and_CSP|A* Search as Heuristic Dijkstra]]
-- [[07_Complexity_Classes_Reductions_and_NP_Completeness|Hamiltonian Cycle, 3-COL, Clique]]
+- [Asymptotic Analysis & Complexity](01_Asymptotic_Analysis_Recurrences_and_Amortized.md)
+- [Union-Find & Binary Heaps](02_Data_Structures_Sorting_and_External_Memory.md)
+- [LP Duality (Dual of Max-Flow is Min-Cut)](05_Linear_Programming_Duality_and_Branch_and_Bound.md)
+- [A* Search as Heuristic Dijkstra](06_State_Space_Search_AStar_Games_and_CSP.md)
+- [Hamiltonian Cycle, 3-COL, Clique](07_Complexity_Classes_Reductions_and_NP_Completeness.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **BFS vs. DFS:** BFS ripples outward layer-by-layer (guarantees fewest hops), while DFS dives deep along one path until stuck (ideal for topological sorting and strongly connected components).
+> - **Dijkstra vs. Bellman-Ford:** Dijkstra permanently locks the closest unvisited node—safe *only* when edge weights are $\ge 0$ so later detours can never get cheaper! With negative weights, Bellman-Ford relaxes *all* edges $|V|-1$ rounds so negative detours propagate safely.
+> - **Max-Flow Min-Cut (`RO` Favorite):** Imagine pushing water from $s$ to $t$: you can keep increasing total flow *if and only if* there is still an unsaturated path (allowing backward cancellation on residual edges!). When no path remains, the saturated edges separating reachable from unreachable vertices form the tight bottleneck **Min-Cut**!
 
 ---
 
@@ -138,7 +145,7 @@ Let $A \subseteq E$ be a subset of some MST of a connected undirected weighted g
 
 **Proof (Exchange Argument):** Suppose $T$ is an MST containing $A$ but not $e$. Adding $e$ to $T$ creates a unique cycle $C$. Since $u \in S$ and $v \in V \setminus S$, $C$ must cross the cut at least one other edge $e' \in T$ ($e' \notin A$). Because $e$ is light, $w(e) \le w(e')$. Swapping $T' = (T \setminus \{e'\}) \cup \{e\}$ produces another spanning tree with $w(T') = w(T) + w(e) - w(e') \le w(T)$, so $T'$ is an MST containing $A \cup \{e\}$. $\blacksquare$
 
-- **Kruskal's Algorithm:** Sort edges by weight ($O(|E|\log|E|)$) and greedily add lightest edge connecting two distinct components using [[02_Data_Structures_Sorting_and_External_Memory|Union-Find]] ($O(|E|\alpha(|V|))$). Total: $O(|E|\log|V|)$. Best for sparse graphs.
+- **Kruskal's Algorithm:** Sort edges by weight ($O(|E|\log|E|)$) and greedily add lightest edge connecting two distinct components using [Union-Find](02_Data_Structures_Sorting_and_External_Memory.md) ($O(|E|\alpha(|V|))$). Total: $O(|E|\log|V|)$. Best for sparse graphs.
 - **Prim's Algorithm:** Grow single tree $S$ from root $r$ by extracting lightest edge crossing $(S, V \setminus S)$ via Min-Heap. Time: $O((|V|+|E|)\log|V|)$ (Binary Heap) or $O(|E| + |V|\log|V|)$ (Fibonacci Heap).
 
 ---
@@ -182,6 +189,6 @@ Therefore $|f| = \sum_{u \in S, v \in T} f(u, v) - \sum_{v \in T, u \in S} f(v, 
 ## 5. Essential Graph Theorems (1CS RO Quick Checklist)
 - **Eulerian Circuit** (visits every *edge* once): Connected + every vertex has **even degree** ($\forall v,\ \deg(v) \equiv 0 \pmod 2$; directed: $\deg^+(v) = \deg^-(v)$). Hierholzer's algorithm finds it in $O(|V| + |E|)$.
 - **Eulerian Trail:** Connected + exactly $0$ or $2$ vertices of odd degree.
-- **Hamiltonian Cycle** (visits every *vertex* once): **NP-Complete** ([[07_Complexity_Classes_Reductions_and_NP_Completeness|3-SAT $\le_p$ HAMD]]). Sufficient condition: **Dirac's Theorem** ($\forall v,\ \deg(v) \ge n/2$ for $n \ge 3$).
+- **Hamiltonian Cycle** (visits every *vertex* once): **NP-Complete** ([3-SAT $\le_p$ HAMD](07_Complexity_Classes_Reductions_and_NP_Completeness.md)). Sufficient condition: **Dirac's Theorem** ($\forall v,\ \deg(v) \ge n/2$ for $n \ge 3$).
 - **Planar Graphs:** Euler's formula $|V| - |E| + F = 2 \implies |E| \le 3|V| - 6$ ($|E| \le 2|V|-4$ if triangle-free); **4-Color Theorem** ($\chi(G) \le 4$); $K_5$ and $K_{3,3}$ are non-planar (Kuratowski).
 - **Chromatic Number Bounds:** $\omega(G) \le \chi(G) \le \Delta(G) + 1$ (Brooks' theorem: $\chi(G) \le \Delta(G)$ unless complete or odd cycle); $k$-Colorability is NP-Complete for $k \ge 3$, in **P** ($O(V+E)$ BFS) for $k = 2$.

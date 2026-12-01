@@ -14,21 +14,28 @@ tags:
   - cnn
   - transformers
   - esi-concours
-module: ML / MLA
+module: ML
 importance: critical
 status: complete
 ---
 
 # Deep Learning: Backpropagation, CNNs, RNNs, and Transformers
 
-> [!abstract] Exam Focus (ESI 2CS ML / MLA)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS ML / `ML_Lect-ANN`)**
 > ESI exams test Deep Learning both conceptually and computationally: **manual scalar/matrix Backpropagation traces**, **CNN output shapes, parameter counts, and receptive fields**, **Vanishing Gradient causes & fixes** (ReLU, Xavier/He init, Residual connections, LSTM gates), and **Self-Attention variance scaling** ($\sqrt{d_k}$).
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|SGD, Momentum, Adam & Non-Convex Loss Landscapes]]
-- [[04_Logistic_Regression_Softmax_and_GLM|Sigmoid, Softmax & Cross-Entropy Gradient]]
-- [[11_Advanced_ML_Transfer_Federated_RL_and_Metaheuristics|Transfer Learning, DANN & Adversarial FGSM]]
-- [[12_Evaluation_Metrics_Loss_Functions_and_Validation|Loss Functions & Activation Derivatives]]
+- [SGD, Momentum, Adam & Non-Convex Loss Landscapes](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Sigmoid, Softmax & Cross-Entropy Gradient](04_Logistic_Regression_Softmax_and_GLM.md)
+- [RL Value Approximation & Metaheuristics](11_Reinforcement_Learning_and_Metaheuristics.md)
+- [Loss Functions & Activation Derivatives](12_Evaluation_Metrics_Loss_Functions_and_Validation.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Backpropagation:** Just the **chain rule** stored cleanly backward from the output: each layer computes *"how sensitive is the loss to my pre-activation $Z^{[\ell]}$?"* ($\delta^{[\ell]}$), reuses that vector for weight updates $W^{[\ell]}$, and passes it one layer left!
+> - **Vanishing Gradients & Fixes:** Multiplying many derivatives $< 0.25$ (Sigmoid!) shrinks gradients exponentially to zero—solved by **ReLU** (slope $1$ for $z>0$), **Xavier/He initialization** (keeps signal variance $1$), **ResNet skips** ($x + F(x)$ gives an identity gradient highway), and **LSTM additive memory cells**.
+> - **Transformers ($QK^T / \sqrt{d_k}$):** Dividing dot products by $\sqrt{d_k}$ keeps pre-softmax variance $= 1$ so softmax doesn't saturate into tiny gradients!
 
 ---
 

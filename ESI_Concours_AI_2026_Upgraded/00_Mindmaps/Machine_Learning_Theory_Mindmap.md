@@ -10,15 +10,16 @@ tags:
   - optimization
   - statistical-learning-theory
   - esi-concours
-module: ML / MASD / ANAD / MLA / TOAI
+module: ML / MASD / ANAD / TOAI
 importance: critical
 status: complete
 ---
 
 # Machine Learning Theory: Visual Mindmap Architecture
 
-> [!tip] Navigation
-> Return to [[_Master_Index_and_Graph|Master Index]] or jump directly to [[Exam_Patterns_and_Worked_Problems_Machine_Learning|Worked Machine Learning Problems]].
+> [!TIP]
+> **Navigation**
+> Return to [Master Index](../_Master_Index_and_Graph.md), inspect [Repeated Concours & Exam Topics Analysis](../03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md), or jump directly to [Worked Machine Learning Problems](../03_ESI_Concours_Practice/Exam_Patterns_and_Worked_Problems_Machine_Learning.md).
 
 ---
 
@@ -82,18 +83,18 @@ mindmap
         Correspondence Analysis AFC & ACM chi2
       Pattern Mining
         Apriori Anti-Monotonicity & FP-Growth
-    Deep, Advanced ML & Evaluation
-      Deep Learning
+    Deep Learning, RL, Metaheuristics & Evaluation
+      Deep Learning ML
         Matrix Backprop & Softmax-CE Delta
         Vanishing Gradients Xavier/He ResNet
         CNN Receptive Field & Params
         LSTM Gates & Self-Attention 1/sqrt dk
-      Advanced Paradigms MLA & TOAI
-        Transfer Ben-David & DANN GRL
-        Federated FedAvg/Prox & DP-SGD
-        RL Bellman Q-Learning vs SARSA
-        Metaheuristics SA Tabu GA NSGA-II
-      Evaluation & Losses
+      RL & Metaheuristics ML & TOAI
+        MDP Bellman Expectation & Optimality
+        Model-Free Control Q-Learning vs SARSA
+        Monte Carlo vs TD & REINFORCE
+        Metaheuristics SA Tabu GA ACO NSGA-II
+      Evaluation & Losses ML & ANAD
         ROC Curve & Probabilistic AUC Proof
         PR-AUC Imbalanced vs ROC
         MSE MAE Huber Log-Loss Hinge KL
@@ -164,15 +165,15 @@ graph TD
 ```
 
 ### Direct Chapter Links
-- [[01_Convex_Analysis_and_Optimization_Theory]]
-- [[02_Statistical_Learning_Theory_Bias_Variance_PAC_VC]]
-- [[03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net]]
-- [[04_Logistic_Regression_Softmax_and_GLM]]
-- [[05_Support_Vector_Machines_KKT_Dual_and_Kernels]]
-- [[06_Bayesian_Learning_Naive_Bayes_and_kNN]]
-- [[07_Decision_Trees_Bagging_Random_Forest_and_Boosting]]
-- [[08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM]]
-- [[09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD]]
-- [[10_Deep_Learning_Backprop_CNN_RNN_and_Transformers]]
-- [[11_Advanced_ML_Transfer_Federated_RL_and_Metaheuristics]]
-- [[12_Evaluation_Metrics_Loss_Functions_and_Validation]]
+- [01_Convex_Analysis_and_Optimization_Theory](../02_Apprentissage_Automatique/01_Convex_Analysis_and_Optimization_Theory.md)
+- [02_Statistical_Learning_Theory_Bias_Variance_PAC_VC](../02_Apprentissage_Automatique/02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md)
+- [03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net](../02_Apprentissage_Automatique/03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net.md)
+- [04_Logistic_Regression_Softmax_and_GLM](../02_Apprentissage_Automatique/04_Logistic_Regression_Softmax_and_GLM.md)
+- [05_Support_Vector_Machines_KKT_Dual_and_Kernels](../02_Apprentissage_Automatique/05_Support_Vector_Machines_KKT_Dual_and_Kernels.md)
+- [06_Bayesian_Learning_Naive_Bayes_and_kNN](../02_Apprentissage_Automatique/06_Bayesian_Learning_Naive_Bayes_and_kNN.md)
+- [07_Decision_Trees_Bagging_Random_Forest_and_Boosting](../02_Apprentissage_Automatique/07_Decision_Trees_Bagging_Random_Forest_and_Boosting.md)
+- [08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM](../02_Apprentissage_Automatique/08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM.md)
+- [09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD](../02_Apprentissage_Automatique/09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD.md)
+- [10_Deep_Learning_Backprop_CNN_RNN_and_Transformers](../02_Apprentissage_Automatique/10_Deep_Learning_Backprop_CNN_RNN_and_Transformers.md)
+- [11_Reinforcement_Learning_and_Metaheuristics](../02_Apprentissage_Automatique/11_Reinforcement_Learning_and_Metaheuristics.md)
+- [12_Evaluation_Metrics_Loss_Functions_and_Validation](../02_Apprentissage_Automatique/12_Evaluation_Metrics_Loss_Functions_and_Validation.md)

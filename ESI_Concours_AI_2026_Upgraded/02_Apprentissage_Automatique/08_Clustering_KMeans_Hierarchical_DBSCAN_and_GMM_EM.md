@@ -15,21 +15,29 @@ tags:
   - gmm
   - dbscan
   - esi-concours
-module: ML / ANAD / 3CS ML
+module: ML / ANAD
 importance: critical
 status: complete
 ---
 
 # Clustering & GMM with Expectation–Maximization Proof
 
-> [!abstract] Exam Focus (ESI ML / ANAD / Concours)
-> Beyond tracing K-Means, Agglomerative Clustering, DBSCAN, and Apriori/FP-Growth, doctoral exams require: (1) **K-Means finite convergence proof** via monotonic WCSS coordinate descent & Voronoi tessellation, (2) **Ward's linkage** inertia formula, and (3) **full EM derivation for Gaussian Mixture Models (GMM)** using Jensen's Inequality (ELBO) and exact closed-form M-step updates!
+> [!IMPORTANT]
+> **Exam Focus (ESI ML / ANAD / Concours)**
+> Beyond tracing K-Means, K-Medoids (PAM), Agglomerative Clustering, DBSCAN, and Apriori/FP-Growth, doctoral exams require: (1) **K-Means finite convergence proof** via monotonic WCSS coordinate descent & Voronoi tessellation, (2) **Ward's linkage** inertia formula, and (3) **full EM derivation for Gaussian Mixture Models (GMM)** using Jensen's Inequality (ELBO) and exact closed-form M-step updates!
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|Jensen's Inequality & Coordinate Descent]]
-- [[06_Bayesian_Learning_Naive_Bayes_and_kNN|Distance Metrics & Generative Densities]]
-- [[09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD|PCA & Spectral Eigenvectors]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [Jensen's Inequality & Coordinate Descent](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Distance Metrics & Generative Densities](06_Bayesian_Learning_Naive_Bayes_and_kNN.md)
+- [PCA & Spectral Eigenvectors](09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **K-Means vs. K-Medoids (PAM):** K-Means averages points (fast $O(nKd)$, forces spherical clusters, sensitive to outliers—use actual data points called **medoids** in `PAM` when outliers exist, tested in `ANAD 2023–2024`!).
+> - **DBSCAN vs. K-Means:** DBSCAN discovers arbitrary *crescent/banana* shapes and labels isolated points as noise without specifying $K$.
+> - **GMM & EM (Soft K-Means):** Instead of hard cluster labels, assume data comes from $K$ ellipses (Gaussians). **E-step** computes soft responsibility probability $r_{ik}$ ("how likely did ellipse $k$ generate point $i$?"); **M-step** re-fits each ellipse's weight $\pi_k$, mean $\mu_k$, and covariance $\Sigma_k$ weighted by those probabilities!
+> - **Apriori vs. FP-Growth (`ML` Core):** Apriori generates exponential candidate itemsets and rescans the DB at every level; **FP-Growth** compresses transactions into a prefix **FP-Tree** sorted by frequent 1-itemsets in just **2 DB scans**!
 
 ---
 
@@ -125,4 +133,5 @@ For rule $A \Rightarrow B$ ($A \cap B = \emptyset$) over transaction database $D
 - $\operatorname{Support}(A) = \frac{|\{t \in D : A \subseteq t\}|}{|D|}$, $\operatorname{Support}(A \Rightarrow B) = P(A \cup B)$.
 - $\operatorname{Confidence}(A \Rightarrow B) = P(B \mid A) = \frac{\operatorname{Support}(A \cup B)}{\operatorname{Support}(A)}$.
 - $\operatorname{Lift}(A \Rightarrow B) = \frac{P(A \cup B)}{P(A)P(B)} = \frac{\operatorname{Confidence}(A \Rightarrow B)}{\operatorname{Support}(B)}$ ($>1$ positive dependence, $=1$ independent, $<1$ negative).
-- **Apriori vs. FP-Growth (ESI 2022–2026 CF):** Apriori exploits anti-monotonicity (every subset of a frequent itemset is frequent) via candidate generation + repeated DB scans; **FP-Growth** compresses transactions into a prefix **FP-Tree** in 2 passes and mines frequent patterns recursively via conditional pattern bases with **zero candidate generation**.
+- **Apriori vs. FP-Growth (`ESI ML 2021–2025`):** Apriori exploits anti-monotonicity (every subset of a frequent itemset is frequent) via candidate generation + repeated DB scans; **FP-Growth** sorts frequent 1-itemsets by descending support, builds a prefix **FP-Tree** in 2 DB scans with node-header links, and mines conditional pattern bases recursively with **zero candidate generation**.
+- **K-Medoids (`PAM` — `ANAD 2023–2024`):** Uses real dataset objects $m_k \in D$ instead of means, minimizing sum of pairwise dissimilarities $\sum d(x_i, m_k)$ via Phase 1 (*Build*) and Phase 2 (*Swap* cost $T_{ih} = \sum_j K_{jih}$), making it robust to extreme outliers!

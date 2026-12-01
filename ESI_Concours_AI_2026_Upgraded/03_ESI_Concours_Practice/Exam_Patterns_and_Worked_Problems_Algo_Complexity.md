@@ -8,18 +8,19 @@ tags:
   - algo-complexity
   - esi-concours
   - worked-solutions
-module: CRP / RO / TPGO / ALSDD
+module: CRP / RO / THP / ALSDS / SFSD
 importance: critical
 status: complete
 ---
 
 # ESI Concours Practice: Algorithmique et Complexité (1h30)
 
-> [!info] How to Use This Drill Sheet
-> Modelled directly on 2021–2026 ESI **CRP**, **RO**, and **TPGO** finals. Attempt each problem in 20–25 minutes under timed conditions before checking the grading-key solution below. All numeric traces are verified programmatically.
+> [!NOTE]
+> **How to Use This Drill Sheet**
+> Modelled directly on 2021–2026 ESI **CRP**, **RO**, **THP**, **ALSDS**, and **SFSD** exams. Attempt each problem in 20–25 minutes under timed conditions before checking the grading-key solution below. All numeric traces are verified programmatically.
 
 ## Navigation
-- [[_Master_Index_and_Graph|Master Index]] | [[Complexity_and_Algorithms_Mindmap|Algorithms Mindmap]]
+- [Master Index](../_Master_Index_and_Graph.md) | [Repeated Topics Analysis](Concours_Repeated_Topics_Analysis.md) | [Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
 
 ---
 
@@ -39,7 +40,7 @@ status: complete
    - `PUSH(x)`: $c_i = 1$, $\Delta\Phi = +1 \implies \hat{c}_i = 1 + 1 = 2$.
    - `POP()`: $c_i = 1$, $\Delta\Phi = -1 \implies \hat{c}_i = 1 - 1 = 0$.
    - `MULTIPOP(k)` popping $k' = \min(k, |S_{i-1}|)$ items: $c_i = k'$, $\Delta\Phi = -k' \implies \hat{c}_i = k' - k' = 0$.
-   All amortized costs are $\le 2 = O(1)$, so $m$ operations cost $\le 2m = O(m)$ worst-case! $\blacksquare$ (See [[01_Asymptotic_Analysis_Recurrences_and_Amortized]].)
+   All amortized costs are $\le 2 = O(1)$, so $m$ operations cost $\le 2m = O(m)$ worst-case! $\blacksquare$ (See [01_Asymptotic_Analysis_Recurrences_and_Amortized](../01_Algorithmique_et_Complexite/01_Asymptotic_Analysis_Recurrences_and_Amortized.md).)
 
 ---
 
@@ -61,7 +62,7 @@ Prove rigorously that **Half-Clique** is **NP-Complete** by reduction from **CLI
 3. **Bi-directional Proof:**
    - In Case 2: $G$ has a $k$-clique $C$ $\iff C \cup U$ is a $(k + d) = |V'|/2$-clique in $G'$ (since $U$ is universal, removing $U$ from any $(k+d)$-clique leaves at least $k$ vertices in $V$ forming a $k$-clique!).
    - In Case 3: Isolated vertices cannot belong to any clique of size $\ge 2$ (for $k \ge 2$; handle $k=1$ trivially), so $G'$ has a $k$-clique $\iff G$ has a $k$-clique!
-   Therefore $(G, k) \in \text{CLIQUE} \iff G' \in \text{Half-Clique}$, proving Half-Clique is **NP-Complete**. $\blacksquare$ (See [[07_Complexity_Classes_Reductions_and_NP_Completeness]].)
+   Therefore $(G, k) \in \text{CLIQUE} \iff G' \in \text{Half-Clique}$, proving Half-Clique is **NP-Complete**. $\blacksquare$ (See [07_Complexity_Classes_Reductions_and_NP_Completeness](../01_Algorithmique_et_Complexite/07_Complexity_Classes_Reductions_and_NP_Completeness.md).)
 
 ---
 
@@ -86,7 +87,7 @@ Prove rigorously that **Half-Clique** is **NP-Complete** by reduction from **CLI
    - *Iter 2:* $s \to b \to d \to t$, bottleneck $\min(6, 5, 3) = 3$. Total flow $= 7$.
    - *Iter 3:* $s \to b \to d \to c \to t$, bottleneck $\min(3, 2, 3, 2) = 2$. Total flow $= \mathbf{9}$.
    - *Termination:* BFS from $s$ in residual graph $G_f$ reaches $S = \{s, a, b\}$ (`(a,c)` saturated at 4/4, `(b,d)` saturated at 5/5, `(a,b)` has 0 flow / cap 2 so `b` is reachable from `a`). Set $T = \{c, d, t\}$.
-   - *Minimum Cut Verification:* Outgoing edges from $S$ to $T$ are $(a, c)$ and $(b, d)$ with capacity $c(S, T) = 4 + 5 = \mathbf{9} = |f^*|$! By Max-Flow Min-Cut Theorem, $f^*$ is maximum! $\blacksquare$ (See [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows]].)
+   - *Minimum Cut Verification:* Outgoing edges from $S$ to $T$ are $(a, c)$ and $(b, d)$ with capacity $c(S, T) = 4 + 5 = \mathbf{9} = |f^*|$! By Max-Flow Min-Cut Theorem, $f^*$ is maximum! $\blacksquare$ (See [04_Graph_Algorithms_Shortest_Paths_and_Network_Flows](../01_Algorithmique_et_Complexite/04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md).)
 
 ---
 
@@ -106,4 +107,4 @@ Prove rigorously that **Half-Clique** is **NP-Complete** by reduction from **CLI
      Since $I$ gives $s = \frac{i(i+1)}{2}$, we have $s + (i+1) = \frac{i(i+1) + 2(i+1)}{2} = \frac{(i+1)(i+2)}{2}$, and $0 \le i < n \implies 0 \le i+1 \le n$. Thus $(I \land i < n)$ implies the precondition (`IMP1`)! By `ITE`, $I$ holds after the loop.
    - *Termination:* Inside loop, $i < n \implies V = n - i \ge 1 > 0$, and $i \leftarrow i + 1$ strictly decrements $V$ by $1$ each step, guaranteeing termination.
    - *Exit (`IMP2`):* $(I \land \neg(i < n)) \equiv (0 \le i \le n \land i \ge n \land s = \frac{i(i+1)}{2}) \implies i = n \implies s = \frac{n(n+1)}{2}$. $\blacksquare$
-2. **IDS + Alpha-Beta (ESI CRP 2023–2024):** IDS provides anytime best-move estimates if time expires AND uses move evaluations from depth $d-1$ to **order successors** at depth $d$, triggering maximal $\alpha$-$\beta$ cutoffs ($O(b^{d/2})$ vs. $O(b^d)$)! (See [[06_State_Space_Search_AStar_Games_and_CSP]] and [[09_Formal_Verification_Hoare_Logic_and_Computability]].)
+2. **IDS + Alpha-Beta (ESI CRP 2023–2024):** IDS provides anytime best-move estimates if time expires AND uses move evaluations from depth $d-1$ to **order successors** at depth $d$, triggering maximal $\alpha$-$\beta$ cutoffs ($O(b^{d/2})$ vs. $O(b^d)$)! (See [06_State_Space_Search_AStar_Games_and_CSP](../01_Algorithmique_et_Complexite/06_State_Space_Search_AStar_Games_and_CSP.md) and [09_Formal_Verification_Hoare_Logic_and_Computability](../01_Algorithmique_et_Complexite/09_Formal_Verification_Hoare_Logic_and_Computability.md).)

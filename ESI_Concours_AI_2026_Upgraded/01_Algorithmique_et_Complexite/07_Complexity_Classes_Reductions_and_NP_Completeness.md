@@ -12,22 +12,29 @@ tags:
   - reductions
   - complexity-theory
   - esi-concours
-module: CRP / TPGO
+module: CRP / THP
 importance: critical
 status: complete
 ---
 
 # Complexity Classes, Polynomial Reductions, and NP-Completeness Proofs
 
-> [!abstract] Exam Focus (ESI 2CS CRP / Concours)
-> NP-completeness proofs are the centerpiece of theoretical computer science exams at ESI. To prove a decision problem $\Pi$ is **NP-Complete**, you MUST write BOTH steps rigorously: (1) **$\Pi \in \mathbf{NP}$** via a polynomial-length certificate + polynomial-time verifier, and (2) **$\Pi' \le_p^m \Pi$** from a known NP-Complete problem $\Pi'$ with explicit polynomial construction $f(x)$, runtime proof, and **bi-directional equivalence** ($x \in \Pi' \iff f(x) \in \Pi$)!
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS CRP / Concours)**
+> NP-completeness proofs are the centerpiece of theoretical computer science exams at ESI (`2024–2025` $\text{VERTEX COVER} \le_p \text{DOMINATING SET}$, `2025–2026` Taquin $\in \mathbf{NP}$). To prove a decision problem $\Pi$ is **NP-Complete**, you MUST write BOTH steps rigorously: (1) **$\Pi \in \mathbf{NP}$** via a polynomial-length certificate + polynomial-time verifier, and (2) **$\Pi' \le_p^m \Pi$** from a known NP-Complete problem $\Pi'$ with explicit polynomial construction $f(x)$, runtime proof, and **bi-directional equivalence** ($x \in \Pi' \iff f(x) \in \Pi$)!
 
 ## Prerequisites & Connections
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows|Graph Decision Problems (HAMD, 3-COL, Clique)]]
-- [[05_Linear_Programming_Duality_and_Branch_and_Bound|LP (in P) vs ILP (NP-Complete)]]
-- [[08_Approximation_Algorithms_and_Hardness_Gaps|Approximation & Inapproximability Gaps]]
-- [[09_Formal_Verification_Hoare_Logic_and_Computability|Turing Machines, Computability & Undecidability]]
-- [[Complexity_and_Algorithms_Mindmap|Complexity & Algorithms Mindmap]]
+- [Graph Decision Problems (HAMD, 3-COL, Clique)](04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [LP (in P) vs ILP (NP-Complete)](05_Linear_Programming_Duality_and_Branch_and_Bound.md)
+- [Approximation & Inapproximability Gaps](08_Approximation_Algorithms_and_Hardness_Gaps.md)
+- [Turing Machines, Computability & Undecidability](09_Formal_Verification_Hoare_Logic_and_Computability.md)
+- [Complexity & Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **$\mathbf{P}$ vs. $\mathbf{NP}$:** Finding a jigsaw solution might take exponential brute force, whereas **checking** a completed puzzle someone hands you takes polynomial time ($\mathbf{NP}$).
+> - **Reduction Direction Trap ($\Pi_{\text{known}} \le_p \Pi_{\text{new}}$):** Think of $A \le_p B$ as *"Problem $A$ is at most as hard as $B$"*. To prove your *new* problem $B$ is hard, translate a **known hard problem $A$ into $B$**—never the reverse! If $B$ were easy, your translator would automatically solve $A$ fast too.
+> - **Gadget Intuition:** Build small local components in $B$ (triangles, 2-node choice gadgets) that behave like truth assignments and clause checks from 3-SAT, or split edges into triangles to force Dominant sets to touch Vertex Covers!
 
 ---
 
@@ -158,5 +165,5 @@ Given $n$ variables $x_1,\dots,x_n$ and $k$ clauses $C_1,\dots,C_k$:
 
 ## 4. Weak vs. Strong NP-Completeness
 
-- **Weakly NP-Complete:** Solvable in **pseudo-polynomial time** (polynomial in unary encoding / numerical magnitude of inputs, exponential in binary bit length $\log W$): e.g., **0/1 Knapsack**, **Subset Sum**, **Partition**. Admits an [[08_Approximation_Algorithms_and_Hardness_Gaps|FPTAS]]!
+- **Weakly NP-Complete:** Solvable in **pseudo-polynomial time** (polynomial in unary encoding / numerical magnitude of inputs, exponential in binary bit length $\log W$): e.g., **0/1 Knapsack**, **Subset Sum**, **Partition**. Admits an [FPTAS](08_Approximation_Algorithms_and_Hardness_Gaps.md)!
 - **Strongly NP-Complete:** Remains NP-Complete even when all numerical parameters are bounded by a polynomial in $n$ (unary encoding): e.g., **3-Partition**, **TSP**, **Vertex Cover**, **Clique**, **Graph Coloring**. Unless $\mathbf{P}=\mathbf{NP}$, strongly NP-hard optimization problems with integer objectives **cannot admit an FPTAS**.

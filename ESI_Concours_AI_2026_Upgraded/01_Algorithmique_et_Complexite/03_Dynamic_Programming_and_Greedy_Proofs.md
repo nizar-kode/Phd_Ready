@@ -12,21 +12,27 @@ tags:
   - greedy
   - optimization
   - esi-concours
-module: TPGO / CRP / OPTM
+module: CRP / RO
 importance: critical
 status: complete
 ---
 
 # Dynamic Programming and Greedy Algorithm Proofs
 
-> [!abstract] Exam Focus (ESI TPGO / CRP / OPTM)
+> [!IMPORTANT]
+> **Exam Focus (ESI CRP / RO)**
 > ESI exams never award full points for just writing a DP table or greedy rule. You must explicitly state: (1) the **DP state definition**, (2) the **Bellman recurrence** with base cases and evaluation order, (3) **time/space complexity** (noting pseudo-polynomiality when applicable), and for greedy algorithms, either prove correctness via an **exchange argument** or give an explicit **counterexample** (like 0/1 Knapsack!).
 
 ## Prerequisites & Connections
-- [[01_Asymptotic_Analysis_Recurrences_and_Amortized|Asymptotic Analysis & Recurrences]]
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows|Shortest Paths & MST Greedy Proofs]]
-- [[07_Complexity_Classes_Reductions_and_NP_Completeness|Pseudo-Polynomial Complexity & Knapsack]]
-- [[08_Approximation_Algorithms_and_Hardness_Gaps|FPTAS for 0/1 Knapsack]]
+- [Asymptotic Analysis & Recurrences](01_Asymptotic_Analysis_Recurrences_and_Amortized.md)
+- [Shortest Paths & MST Greedy Proofs](04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [Pseudo-Polynomial Complexity & Knapsack](07_Complexity_Classes_Reductions_and_NP_Completeness.md)
+- [FPTAS for 0/1 Knapsack](08_Approximation_Algorithms_and_Hardness_Gaps.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Greedy:** *"Make the best-looking choice right now and never look back."* Fast, but ONLY works when an *exchange argument* proves you can safely replace any other choice with your greedy choice without worsening the outcome (fails on 0/1 Knapsack!).
+> - **Dynamic Programming (DP):** *"Smart exhaustive search that remembers answers in a table."* Whenever brute-force recursion keeps re-solving the exact same smaller states (e.g., capacity $w$ left at item $i$), cache those states once and fill them bottom-up!
 
 ---
 

@@ -1,48 +1,56 @@
 # PhD Ready — ESI Doctorat IA Concours Knowledge Vault
 
-Structured, mathematically rigorous study vault and verification suite for the **ESI Algiers Doctorat LMD en Intelligence Artificielle** entrance exam, covering both written subjects:
+Structured, intuitive, and mathematically rigorous study repository and verification suite for the **ESI Algiers Doctorat LMD en Intelligence Artificielle** entrance exam, covering both written subjects:
 
-1. **Algorithmique et complexité** (1h30)
-2. **Apprentissage automatique** (2h00)
+1. **Algorithmique et complexité** (1h30) — `CRP`, `1CS RO`, `1CS THP`, `ALSDS`, `SFSD`
+2. **Apprentissage automatique** (2h00) — `ML`, `MASD`, `ANAD`, `TOAI`
 
 ## Repository Structure
 
 ```text
 Phd_Ready/
-├── ESI_Concours_AI_2026_Upgraded/     # Open this folder as an Obsidian vault
+├── ESI_Concours_AI_2026_Upgraded/     # GitHub-native Markdown study notes (relative links + GFM alerts)
 │   ├── _Master_Index_and_Graph.md     # Master MOC & cross-track Mermaid architecture
-│   ├── Build_Log.md                   # Source syllabus & gap-closure traceability
+│   ├── Build_Log.md                   # Source syllabus & verification traceability
 │   ├── 00_Mindmaps/                   # Mermaid mindmap & dependency graphs
 │   ├── 01_Algorithmique_et_Complexite/
 │   ├── 02_Apprentissage_Automatique/
-│   └── 03_ESI_Concours_Practice/      # Timed mock problems with verified solutions
-├── scripts/                           # Portable scraper, vault linter, and math checks
+│   └── 03_ESI_Concours_Practice/      # Repeated concours topics audit & timed mock problems
+├── scripts/                           # Vault linter (GitHub & Obsidian), exporter, and math checks
 ├── pyproject.toml
 └── requirements.txt
 ```
 
-## Using in Obsidian
+## Navigating the Notes on GitHub
 
-1. Open **Obsidian** → **Open folder as vault** → select `ESI_Concours_AI_2026_Upgraded/`.
-2. Start at [`_Master_Index_and_Graph.md`](ESI_Concours_AI_2026_Upgraded/_Master_Index_and_Graph.md) or browse the visual hubs inside `00_Mindmaps/`.
-3. Enable Graph View to navigate prerequisite chains across `ALSDS`/`ALSDD`/`SFSD`, `1CS RO`/`THP`, `2CS CRP`/`TPGO`/`OPTM`, `MASD`, `ML`, `ANAD`, `TOAI`, and `MLA`.
+1. Start with the [Master Index & Knowledge Graph](ESI_Concours_AI_2026_Upgraded/_Master_Index_and_Graph.md).
+2. Read the multi-year empirical breakdown in [Repeated Subjects & Lessons Across Past ESI Concours and Exams (2006–2026)](ESI_Concours_AI_2026_Upgraded/03_ESI_Concours_Practice/Concours_Repeated_Topics_Analysis.md).
+3. Browse the visual mindmaps ([Complexity & Algorithms](ESI_Concours_AI_2026_Upgraded/00_Mindmaps/Complexity_and_Algorithms_Mindmap.md) | [Machine Learning Theory](ESI_Concours_AI_2026_Upgraded/00_Mindmaps/Machine_Learning_Theory_Mindmap.md)) and practice on the timed exam drills inside `03_ESI_Concours_Practice/`.
+
+## Exporting Between Obsidian Format and GitHub Format
+
+This repository stores **GitHub-native Markdown** (standard relative `[Label](path.md#anchor)` links and GitHub `[!NOTE]` / `[!TIP]` / `[!IMPORTANT]` alerts). To convert an Obsidian-formatted vault (`[[wikilinks]]` and Obsidian callouts) into GitHub format cleanly:
+
+```bash
+python scripts/sync_github_format.py --source /path/to/Obsidian/ESI_Concours_AI_2026_Upgraded
+```
 
 ## Running Automated Verification
 
-Install dependencies and run the vault linter, mathematical assertion suite, and script/privacy tests from the repository root:
+Install dependencies and run the dual-format vault linter, mathematical assertion suite, and script/privacy tests from the repository root:
 
 ```bash
 pip install -r requirements.txt
 
-python scripts/verify_vault.py
+python scripts/verify_vault.py --format github
 python scripts/verify_math_checks.py
 python scripts/test_scripts.py
 ```
 
-You can also validate an external vault copy via `--vault`:
+You can also validate an external Obsidian-formatted copy via `--vault` and `--format obsidian`:
 
 ```bash
-python scripts/verify_vault.py --vault /path/to/ESI_Concours_AI_2026_Upgraded
+python scripts/verify_vault.py --vault /path/to/Obsidian/ESI_Concours_AI_2026_Upgraded --format obsidian
 ```
 
 ## Optional Curriculum Scraper

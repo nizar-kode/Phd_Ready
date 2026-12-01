@@ -13,10 +13,17 @@ from unittest import mock
 import requests
 
 try:
-    from . import download_high_yield, gdrive_utils, tresor_scraper, verify_vault
+    from . import (
+        download_high_yield,
+        gdrive_utils,
+        sync_github_format,
+        tresor_scraper,
+        verify_vault,
+    )
 except ImportError:
     import download_high_yield
     import gdrive_utils
+    import sync_github_format
     import tresor_scraper
     import verify_vault
 
@@ -50,6 +57,44 @@ class TestVaultValidator(unittest.TestCase):
         )
         errs = verify_vault.check_mermaid(bad_mm)
         self.assertEqual(len(errs), 3, f"Expected 3 comparison errors, got {errs}")
+
+    def test_github_alerts_and_markdown_conversion(self) -> None:
+        """Verify Obsidian-to-GitHub alert and relative link conversion."""
+        stem_map = {
+            "_Master_Index_and_Graph": "_Master_Index_and_Graph.md",
+            "01_Sample": "01_Track/01_Sample.md",
+            "02_Target": "02_Track/02_Target.md",
+        }
+        obsidian_note = (
+            "---\n"
+            "tags: [test]\n"
+            "aliases: [Sample]\n"
+            "module: CRP\n"
+            "importance: high\n"
+            "status: complete\n"
+            "---\n"
+            "# Heading One\n\n"
+            "> [!abstract] Exam Focus\n"
+            "> See [[02_Target#My Proof (A/B)|Target Proof]] and [[_Master_Index_and_Graph]].\n"
+        )
+        converted = sync_github_format.convert_note_to_github(
+            obsidian_note, "01_Track/01_Sample.md", stem_map
+        )
+        self.assertIn("> [!IMPORTANT]\n> **Exam Focus**", converted)
+        self.assertIn(
+            "[Target Proof](../02_Track/02_Target.md#my-proof-ab)", converted
+        )
+        self.assertIn(
+            "[_Master_Index_and_Graph](../_Master_Index_and_Graph.md)", converted
+        )
+        self.assertNotIn("[[", converted)
+
+        bad_alert = "> [!abstract] Unsupported on GitHub\n> Body\n"
+        alert_errs = verify_vault.check_github_alerts(bad_alert)
+        self.assertEqual(len(alert_errs), 2)
+
+        good_alert = "> [!NOTE]\n> **Intuition**\n> Clear explanation.\n"
+        self.assertEqual(verify_vault.check_github_alerts(good_alert), [])
 
 
 class TestScraperUtilities(unittest.TestCase):
@@ -196,6 +241,7 @@ class TestScraperUtilities(unittest.TestCase):
         for path in repo_root.rglob("*"):
             if (
                 not path.is_file()
+                or ".git" in path.parts
                 or "__pycache__" in path.parts
                 or ".ruff_cache" in path.parts
             ):
@@ -209,6 +255,22 @@ class TestScraperUtilities(unittest.TestCase):
                     pat.search(content),
                     f"Forbidden absolute/local path pattern {pat.pattern!r} found in {rel}",
                 )
+
+    def test_repo_vault_clean_and_github_formatted(self) -> None:
+        """Verify GitHub vault passes linter and excludes unrequested extra modules."""
+        repo_root = Path(__file__).resolve().parent.parent
+        vault_dir = repo_root / "ESI_Concours_AI_2026_Upgraded"
+        self.assertEqual(
+            verify_vault.main(["--vault", str(vault_dir), "--format", "github"]), 0
+        )
+        banned_mod = re.compile(r"\b(?:ALSDD|TPGO|MLA|OPTM|3CS[_ ]ML|3CS[_ ]IA)\b")
+        targets = [repo_root / "README.md", *sorted(vault_dir.rglob("*.md"))]
+        for path in targets:
+            match = banned_mod.search(path.read_text(encoding="utf-8"))
+            self.assertIsNone(
+                match,
+                f"Unrequested module {match.group(0) if match else ''} leaked into {path.relative_to(repo_root)}",
+            )
 
 
 if __name__ == "__main__":

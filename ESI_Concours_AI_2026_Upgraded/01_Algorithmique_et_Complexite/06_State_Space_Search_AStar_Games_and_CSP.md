@@ -13,21 +13,29 @@ tags:
   - csp
   - minimax
   - esi-concours
-module: CRP / TPGO / TOAI
+module: CRP / TOAI
 importance: critical
 status: complete
 ---
 
 # State-Space Search, A*, Adversarial Games, and CSPs
 
-> [!abstract] Exam Focus (ESI 2CS CRP / TPGO)
-> Look at 2021–2026 ESI CRP exams: **A* admissibility & consistency proofs**, **Best-First vs. A* maze traces**, **Iterative Deepening + Alpha-Beta**, and **CSP Full Lookahead (AC-3) execution traces** appear on almost every exam! Know the exact mathematical proofs, not just the high-level pseudocode.
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS CRP / TOAI)**
+> Look at 2021–2026 ESI CRP exams: **A* admissibility & consistency proofs**, **Best-First vs. A* / UCS maze & graph traces**, **Iterative Deepening + Alpha-Beta**, and **CSP Full Lookahead (AC-3) execution traces** appear on almost every exam! Know both the intuitive trace rules and the exact mathematical proofs.
 
 ## Prerequisites & Connections
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows|Dijkstra & Graph Traversals]]
-- [[05_Linear_Programming_Duality_and_Branch_and_Bound|Branch & Bound]]
-- [[09_Formal_Verification_Hoare_Logic_and_Computability|Prolog SLD-Resolution & Unification]]
-- [[Complexity_and_Algorithms_Mindmap|Complexity & Algorithms Mindmap]]
+- [Dijkstra & Graph Traversals](04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [Branch & Bound](05_Linear_Programming_Duality_and_Branch_and_Bound.md)
+- [Prolog SLD-Resolution & Unification](09_Formal_Verification_Hoare_Logic_and_Computability.md)
+- [Complexity & Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **IDS** combines DFS's tiny $O(bd)$ memory with BFS's completeness/optimality by running repeated depth-limited searches—most work happens at the bottom layer anyway!
+> - **A* ($f(n) = g(n) + h(n)$)** balances *distance already walked* $g(n)$ plus *optimistic guess left* $h(n)$. If $h$ never exaggerates (*admissible*, $h(n) \le h^*(n)$), A* can never be fooled into popping a suboptimal goal before the true optimal frontier catches up!
+> - **Alpha-Beta** skips game branches that are already provably worse than a move the opponent or player already has secured elsewhere.
+> - **CSP / AC-3** shrinks variable domains *before* branching: every time an assignment leaves a neighbor variable with no valid value, prune immediately instead of discovering the dead end 5 levels deeper!
 
 ---
 
@@ -105,6 +113,11 @@ Suppose there is a goal state $b$ reachable from $s$ with optimal path $L_{\text
 
 ### Dominance Theorem (ESI CRP 2023–2024 Exam)
 If $h_1, h_2$ are admissible and $h_2(n) \ge h_1(n)$ for all $n$, then **$h_2$ dominates $h_1$**: A* with $h_2$ expands **at most** the nodes expanded by A* with $h_1$ (every node with $f(n) < C^*$ under $h_2$ also has $f(n) < C^*$ under $h_1$), except possibly tie-breaking on $f(n) = C^*$.
+
+> [!TIP]
+> **Top 2 ESI `CRP` A* Exam Traps (`2022–2026`)**
+> 1. **Why Relaxed Problems Produce Admissible Heuristics (`2022–2023`):** Dropping constraints adds legal transitions without removing old ones, so every valid optimal path of cost $C^*$ in the original problem remains valid in the relaxed problem; hence its relaxed optimum satisfies $h_{\text{rel}}(n) \le h^*(n)$.
+> 2. **Inadmissible Heuristic Trap (`2025–2026` Final):** If an exam table gives an edge $B \to K$ of cost $10$ with goal $K$ while setting $H(B) = 20 > 10$, then $H$ overestimates the remaining cost! Because $f(B) = g(B)+20$ looks artificially huge, A* can pop a suboptimal path around $B$ first and **return a non-optimal path**.
 
 ---
 

@@ -20,14 +20,19 @@ status: complete
 
 # Logistic Regression, Softmax Regression, and GLMs
 
-> [!abstract] Exam Focus (ESI 2CS-SID ML / ANAD)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS-SID ML / ANAD)**
 > Mme Hamdad's ESI ML course emphasizes **Odds & Odds Ratios**, the **Logit link**, **Bernoulli MLE derivation** of Log-Loss, why there is **no closed-form solution** (requiring Gradient Descent or **Newton–Raphson / IRLS**), **convexity via the Hessian $X^T W X \succeq 0$**, and why **regularization ($L_2$)** prevents weight explosion on linearly separable datasets!
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|Newton's Method & Convexity via Hessian]]
-- [[03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net|OLS vs. Regularized Linear Models]]
-- [[05_Support_Vector_Machines_KKT_Dual_and_Kernels|Logistic Log-Loss vs. SVM Hinge Loss]]
-- [[12_Evaluation_Metrics_Loss_Functions_and_Validation|Cross-Entropy, Calibration & ROC/AUC]]
+- [Newton's Method & Convexity via Hessian](01_Convex_Analysis_and_Optimization_Theory.md)
+- [OLS vs. Regularized Linear Models](03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net.md)
+- [Logistic Log-Loss vs. SVM Hinge Loss](05_Support_Vector_Machines_KKT_Dual_and_Kernels.md)
+- [Cross-Entropy, Calibration & ROC/AUC](12_Evaluation_Metrics_Loss_Functions_and_Validation.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> Why not fit binary $0/1$ labels with Linear Regression? A straight line predicts values outside $[0, 1]$ and gets pulled heavily by extreme points. **Logistic Regression** models the **log-odds** linearly ($\ln\frac{p}{1-p} = w^T x + b$) and wraps it in the **Sigmoid** $\sigma(z)$—yielding a strictly convex Cross-Entropy loss bowl with probabilistic predictions!
 
 ---
 

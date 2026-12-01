@@ -11,21 +11,28 @@ tags:
   - master-theorem
   - amortized-analysis
   - esi-concours
-module: ALSDS / ALSDD / TPGO / CRP
+module: ALSDS / CRP
 importance: critical
 status: complete
 ---
 
 # Asymptotic Analysis, Recurrences, and Amortized Analysis
 
-> [!abstract] Exam Focus (ESI Algorithmique & Complexité)
+> [!IMPORTANT]
+> **Exam Focus (ESI Algorithmique & Complexité)**
 > In the 1h30 ESI written exam, asymptotic proofs, tight bounds on tricky loops/recurrences, and amortized cost proofs frequently open Exercise 1. Never just quote $O(\cdot)$ without justifying $\Theta(\cdot)$ bounds, checking regularity conditions in the Master Theorem, or writing an explicit potential function $\Phi$.
 
 ## Prerequisites & Connections
-- [[02_Data_Structures_Sorting_and_External_Memory|Data Structures & Sorting Lower Bounds]]
-- [[03_Dynamic_Programming_and_Greedy_Proofs|Dynamic Programming & Greedy Proofs]]
-- [[07_Complexity_Classes_Reductions_and_NP_Completeness|Complexity Classes & Reductions]]
-- [[Complexity_and_Algorithms_Mindmap|Complexity & Algorithms Mindmap]]
+- [Data Structures & Sorting Lower Bounds](02_Data_Structures_Sorting_and_External_Memory.md)
+- [Dynamic Programming & Greedy Proofs](03_Dynamic_Programming_and_Greedy_Proofs.md)
+- [Complexity Classes & Reductions](07_Complexity_Classes_Reductions_and_NP_Completeness.md)
+- [Complexity & Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Landau notations ($O, \Omega, \Theta$)** strip away hardware speed and constant factors so we compare how runtime *scales* as input size $n \to \infty$ ($O$ = at most as fast-growing, $\Omega$ = at least, $\Theta$ = exact same growth rate).
+> - **Master Theorem & Substitution** answer: *does a recursive algorithm spend most of its work at the leaves (many small subcalls), at the root (combining results), or equally at every level?*
+> - **Amortized Analysis** averages rare expensive spikes (like resizing a dynamic array) over a sequence of cheap pushes—just like buying a $1000$ DA card once every $100$ rides costs $10$ DA per ride *with zero probability needed*.
 
 ---
 
@@ -88,7 +95,7 @@ Assume $n = b^k$ (so $k = \log_b n$):
    By induction, $a^i f(n/b^i) \le c^i f(n)$, so the sum is bounded by a convergent geometric series:
    $$f(n) \le \sum_{i=0}^{k-1} a^i f(n/b^i) \le f(n)\sum_{i=0}^{\infty} c^i = \frac{f(n)}{1-c} \implies T(n) = \Theta(f(n))$$
 
-### Classic Master Theorem & Recurrence Benchmarks (ALSDS / TPGO)
+### Classic Master Theorem & Recurrence Benchmarks (`ALSDS` / `CRP`)
 | Algorithm / Problem | Recurrence | Method / Case | Tight Bound $\Theta(\cdot)$ |
 | :--- | :--- | :--- | :--- |
 | **Binary Search** | $T(n) = T(n/2) + \Theta(1)$ | Master Case 2 ($c_{\text{crit}}=0$) | $\Theta(\log n)$ |
@@ -97,6 +104,11 @@ Assume $n = b^k$ (so $k = \log_b n$):
 | **Stooge Sort** | $T(n) = 3T(2n/3) + \Theta(1)$ | Master Case 1 ($\log_{3/2} 3 \approx 2.7095$) | $\Theta(n^{\log_{3/2} 3})$ |
 | **Towers of Hanoi** | $T(n) = 2T(n-1) + 1$ | Unrolling ($2^n - 1$ moves) | $\Theta(2^n)$ |
 | **Arithmetic Loop Sum** | $T(n) = T(n-1) + \Theta(n)$ | Summation $\sum_{i=1}^n i$ | $\Theta(n^2)$ |
+
+> [!NOTE]
+> **Recent ESI `CRP 2025–2026 CI` Loop & Backtracking Traps**
+> - **Multiplicative Loop (`i*i < n` with `i <- 3*i`):** Loop runs while $3^k < \sqrt{n} \implies k \le \log_3(\sqrt{n})$, so complexity is $\Theta(\log \sqrt{n}) = \Theta(\log n)$.
+> - **Backtracking Password Search `Id_pass`:** Branching $10$ choices per position over $n$ digits plus $O(n)$ sum check at base case $i = n+1$ satisfies $T(i) = 10 T(i+1)$ and $T(n+1) = 2n \implies T(1) = O(n \cdot 10^n)$!
 
 ### When Master Theorem Fails (Akra–Bazzi Theorem)
 For unequal splits $T(n) = \sum_{i=1}^k a_i T(b_i n) + g(n)$ (with $a_i > 0, 0 < b_i < 1$):
@@ -124,7 +136,7 @@ $$S(m) = 2S(m/2) + m \implies S(m) = \Theta(m \log m) \implies T(n) = \Theta(\lo
 ### C. Characteristic Equation for Linear Recurrences
 For $T(n) = c_1 T(n-1) + \dots + c_k T(n-k)$: solve $r^k - c_1 r^{k-1} - \dots - c_k = 0$.
 - *Fibonacci:* $F(n) = F(n-1) + F(n-2) \implies r^2 - r - 1 = 0 \implies \phi = \frac{1+\sqrt{5}}{2}$, so $F(n) = \Theta(\phi^n)$.
-- *Recursive Binary Exponentiation* (ESI TPGO 2016-2017 EMD): $T(n) = T(\lfloor n/2 \rfloor) + O(1) \implies \Theta(\log n)$.
+- *Recursive Binary Exponentiation* (classic divide-and-conquer): $T(n) = T(\lfloor n/2 \rfloor) + O(1) \implies \Theta(\log n)$.
 
 ---
 

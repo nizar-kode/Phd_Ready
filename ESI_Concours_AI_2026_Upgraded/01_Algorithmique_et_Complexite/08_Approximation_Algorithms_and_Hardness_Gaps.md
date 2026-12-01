@@ -12,21 +12,28 @@ tags:
   - fptas
   - inapproximability
   - esi-concours
-module: CRP / TOAI / OPTM
+module: CRP / TOAI
 importance: high
 status: complete
 ---
 
 # Approximation Algorithms and Inapproximability Gaps
 
-> [!abstract] Exam Focus (ESI Concours / CRP / TOAI)
+> [!IMPORTANT]
+> **Exam Focus (ESI Concours / CRP / TOAI)**
 > Because NP-hard optimization problems lack polynomial exact algorithms (assuming $\mathbf{P} \ne \mathbf{NP}$), ESI exams expect you to know how to design polynomial-time algorithms with **provable multiplicative approximation ratios $\alpha$**, prove why greedy traps fail, construct PTAS/FPTAS schemes, and prove **hardness of approximation** via gap reductions.
 
 ## Prerequisites & Connections
-- [[03_Dynamic_Programming_and_Greedy_Proofs|Dynamic Programming & 0/1 Knapsack]]
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows|MST & Eulerian Tours]]
-- [[07_Complexity_Classes_Reductions_and_NP_Completeness|Strong NP-Completeness & Reductions]]
-- [[Complexity_and_Algorithms_Mindmap|Complexity & Algorithms Mindmap]]
+- [Dynamic Programming & 0/1 Knapsack](03_Dynamic_Programming_and_Greedy_Proofs.md)
+- [MST & Eulerian Tours](04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [Strong NP-Completeness & Reductions](07_Complexity_Classes_Reductions_and_NP_Completeness.md)
+- [Complexity & Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Why Approximation Beats Pure Heuristics:** When exact optimal takes exponential time, a heuristic might do great *today* and fail catastrophically *tomorrow*, whereas an $\alpha$-approximation algorithm carries a mathematical warranty: $\text{ALG} \le \alpha \cdot \text{OPT}$ on **every** input!
+> - **How Vertex Cover 2-Approx Works:** Pick *both* endpoints of any uncovered edge $\{u,v\}$: every real optimal cover MUST pay at least $1$ vertex for that edge while you pay $2$, so you are guaranteed $\le 2\times$ optimal!
+> - **Why General TSP Cannot Be Approximated:** If you could $\alpha$-approximate general TSP, you could distinguish $n$ cheap weight-$1$ edges (Hamiltonian Cycle exists, tour $= n$) from hitting a weight-$(\alpha n)$ trap edge—which would instantly solve $\mathbf{NP}$-complete Hamiltonian Cycle in $\mathbf{P}$!
 
 ---
 

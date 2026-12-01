@@ -13,21 +13,26 @@ tags:
   - b-trees
   - hashing
   - esi-concours
-module: ALSDS / ALSDD / SFSD
+module: ALSDS / SFSD / CRP
 importance: high
 status: complete
 ---
 
 # Data Structures, Sorting Lower Bounds, and External Memory
 
-> [!abstract] Exam Focus (ESI ALSDS / ALSDD / SFSD)
-> ESI algorithm exams frequently combine pointer manipulation / structural invariants with exact complexity proofs: why comparison sorting is $\Omega(n \log n)$, why `build_heap` is $\Theta(n)$ (not $O(n\log n)$), why Union-Find with rank + path compression beats naive trees, and how B-Trees / $B^+$-Trees / Dynamic Hashing minimize disk I/O in SFSD.
+> [!IMPORTANT]
+> **Exam Focus (ESI ALSDS / SFSD / CRP)**
+> ESI algorithm exams frequently combine structural invariants with exact complexity proofs: why comparison sorting is $\Omega(n \log n)$, why `build_heap` is $\Theta(n)$ (not $O(n\log n)$), why Union-Find with rank + path compression beats naive trees, and how $B$-Trees / $B^+$-Trees / Dynamic Hashing / `TOF`/`LOF` minimize disk I/O in **SFSD**.
 
 ## Prerequisites & Connections
-- [[01_Asymptotic_Analysis_Recurrences_and_Amortized|Asymptotic Analysis & Amortized Proofs]]
-- [[03_Dynamic_Programming_and_Greedy_Proofs|Dynamic Programming & Greedy Algorithms]]
-- [[04_Graph_Algorithms_Shortest_Paths_and_Network_Flows|Graph Algorithms (Kruskal / Priority Queues)]]
-- [[Complexity_and_Algorithms_Mindmap|Complexity & Algorithms Mindmap]]
+- [Asymptotic Analysis & Amortized Proofs](01_Asymptotic_Analysis_Recurrences_and_Amortized.md)
+- [Dynamic Programming & Greedy Algorithms](03_Dynamic_Programming_and_Greedy_Proofs.md)
+- [Graph Algorithms (Kruskal / Priority Queues)](04_Graph_Algorithms_Shortest_Paths_and_Network_Flows.md)
+- [Complexity & Algorithms Mindmap](../00_Mindmaps/Complexity_and_Algorithms_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> Every data structure is a trade-off between **where data lives** (contiguous RAM array vs. linked disk blocks) and **which operation you need fast** (random access, min/max extraction, range scan, or $O(1)$ lookup). On disk (`SFSD`), reducing tree height from $20$ to $3$ via a $B^+$-tree saves $100{,}000\times$ more time than micro-optimizing CPU loops!
 
 ---
 
@@ -137,16 +142,21 @@ $$\sum_{h=0}^\infty \frac{h}{2^{h+1}} = \frac{1}{2} \sum_{h=0}^\infty \frac{h}{2
 
 ---
 
-## 3. Balanced Search Trees & External Memory (SFSD)
+## 3. Search Trees & External Memory (SFSD & CRP)
 
-### A. AVL Trees & Red-Black Trees
-- **AVL Tree:** For every node $u$, balance factor $bf(u) = h(u.\text{left}) - h(u.\text{right}) \in \{-1, 0, +1\}$.
-  Minimum nodes of height $h$: $N(h) = 1 + N(h-1) + N(h-2) \ge F_{h+3} - 1 \approx \phi^h \implies h \le 1.44 \log_2(n+2)$.
-  Rotations: LL (single right), RR (single left), LR (left then right), RL (right then left). Insert: $O(1)$ rotations; Delete: up to $O(\log n)$ rotations.
-- **Red-Black Tree:** Root black, red node has black children, equal black-height $bh(u)$ on every root-to-NIL path.
-  Subtree of node $u$ has $\ge 2^{bh(u)} - 1$ internal nodes. Since $bh(\text{root}) \ge h/2$, $n \ge 2^{h/2} - 1 \implies h \le 2 \log_2(n+1)$. Both insert and delete require at most $O(1)$ rotations!
+> [!NOTE]
+> **Why Search Trees Split Into In-Memory BSTs vs. Disk $B^+$-Trees**
+> Reading 1 node from RAM takes nanoseconds, whereas reading 1 disk block takes milliseconds (~$10^5\times$ slower). Therefore, **in-memory BSTs** branch 2 ways per node ($O(\log_2 n)$ steps), while **on-disk B-Trees / $B^+$-Trees** pack $N \approx 100$–$500$ keys into one disk page so height shrinks to $h \le 3$–$4$ disk reads for millions of records!
+
+### A. Balanced Binary Search Trees (Concept for `CRP` Search & Priority Structures)
+- **Binary Search Tree (BST) Invariant:** Every key in `u.left` is strictly smaller than `u.key`, and every key in `u.right` is strictly larger; inorder traversal yields sorted order in $O(n)$.
+- **Why Height Balance Matters:** Unbalanced insertion of sorted keys degenerates into a chain of height $h = n$ ($O(n)$ search); self-balancing invariants guarantee height $h = O(\log_2 n)$ so search, insert, and delete stay logarithmic in RAM.
 
 ### B. B-Trees and $B^+$-Trees (ESI SFSD Core)
+> [!NOTE]
+> **Intuition: Why $B^+$-Trees Beat B-Trees in Real Databases**
+> In a plain **B-Tree**, data records/pointers live inside internal nodes too, taking up precious block space. In a **$B^+$-Tree**, internal nodes store *only lightweight routing keys* (higher branching order $N \implies$ shallower height $h$), while **all data pointers sit in linked leaves**—making both point lookups and `BETWEEN a AND b` range scans ultra-fast!
+
 A **B-Tree of order $N$** (notation Hidouci/ESI: max $N$ children per node, max $N-1$ keys per node; minimal degree $t = \lceil N/2 \rceil$):
 1. Every node except the root has at least $\lceil N/2 \rceil$ children (i.e., $\ge \lceil N/2 \rceil - 1$ keys, $\ge 50\%$ fill).
 2. Root has at least $2$ children (unless tree is a single node with $\ge 1$ key).
@@ -162,9 +172,20 @@ $$n \ge 1 + 2(d-1)\sum_{i=0}^{h-2} d^i = 2 d^{h-1} - 1 \implies h \le 1 + \log_d
 - **$B^+$-Tree vs. B-Tree:** In a $B^+$-Tree, **all data records / pointers reside exclusively in leaves**, leaves are doubly linked sequentially (making range queries $[a, b]$ cost $O(\log_B n + k/B)$ I/Os), and internal nodes store only routing separator keys (higher fan-out $N_{\text{int}} \implies$ smaller height $h$).
 - **$B^*$-Tree:** Maintains $\ge 2/3$ occupancy (redistributes with sibling before splitting 2 full nodes into 3 nodes).
 
+> [!NOTE]
+> **Worked ESI Exam Calculation (`SFSD 2025–2026` Final Blueprint)**
+> Suppose block size $= 8192$ B, key $= 12$ B, pointer $= 8$ B, header `nb` $= 2$ B, and $800{,}000$ records live in a $B^+$-tree at $60\%$ leaf fill:
+> 1. **Internal node max keys $k$:** $k \cdot 12 + (k+1)\cdot 8 + 2 \le 8192 \implies 20k \le 8182 \implies k = 409$ keys, order $m = 410$.
+> 2. **Leaves needed at $60\%$ fill:** $\lfloor 409 \times 0.6 \rfloor = 245$ entries/leaf $\implies \lceil 800{,}000 / 245 \rceil = 3266$ leaves.
+> 3. **Minimum height (full internal nodes):** Each internal node fans out $410$, so $410^2 = 168{,}100 > 3266 \implies$ root + 1 internal level + leaves = **$h = 3$ levels**!
+
 ---
 
-## 4. Hashing & Dynamic Hashing (ALSDD / SFSD)
+## 4. Hashing & Dynamic Hashing (SFSD)
+
+> [!NOTE]
+> **Intuition: Mailbox Sorting & Why Dynamic Hashing Avoids Rebuilding Everything**
+> A hash function maps a key straight to a bucket index in $O(1)$ like sorting mail into numbered boxes. If a static file gets too full ($\alpha \to 1$), resizing doubles the whole file at once ($O(n)$ freeze). **Dynamic hashing** (`Extendible` / `Linear`) splits **only one overflowing bucket at a time**, keeping disk writes smooth as data grows.
 
 ### A. Universal Hashing (Carter & Wegman)
 A family $\mathcal{H}$ of hash functions $U \to \{0,\dots,m-1\}$ is **universal** if for any distinct $x \ne y \in U$:
@@ -177,14 +198,18 @@ $$h_{a,b}(x) = ((ax + b) \bmod p) \bmod m$$
 - **Static Collision Methods:**
   - *Linear Probing (Essai Linéaire):* $h_i(k) = (h(k) + i) \bmod m$. Suffers from *primary clustering*; expected probes $\approx \frac{1}{2}(1 + \frac{1}{1-\alpha})$ (successful) and $\frac{1}{2}(1 + \frac{1}{(1-\alpha)^2})$ (unsuccessful).
   - *Double Hashing:* $h_i(k) = (h_1(k) + i \cdot h_2(k)) \bmod m$ with $\gcd(h_2(k), m) = 1$. Eliminates secondary clustering.
-  - *Internal / External Chaining:* Links synonyms inside overflow zones or separate overflow blocks.
-- **Dynamic Hashing:** Avoids global rehashing ($O(n)$ spike) as file grows:
+  - *Internal / External Chaining:* Links synonyms inside overflow zones or separate overflow blocks (`SFSD` primary/overflow files).
+- **Dynamic Hashing (`SFSD` Ch. 5):** Avoids global rehashing ($O(n)$ spike) as file grows:
   - *Extendible Hashing (Fagin):* Directory of size $2^d$ (global depth $d$), each bucket has local depth $d' \le d$. Bucket overflow splits only that bucket ($d' \leftarrow d'+1$); doubles directory only when $d' > d$. Lookup = 1–2 disk reads.
   - *Linear Hashing (Litwin):* Uses $h_i(k) = k \bmod (2^i M)$ and split pointer $p \in [0, 2^i M - 1]$; splits bucket $p$ sequentially on load threshold (no directory needed!).
 
 ---
 
 ## 5. Disjoint-Set Union (Union-Find)
+
+> [!NOTE]
+> **Intuition: Tracking Connected Components in Kruskal's MST**
+> Think of each group as a club led by one captain (`parent[root] = root`). *Union by rank* always hangs the smaller tree under the bigger tree's captain; *path compression* makes every visited member point straight to the captain during `Find`, flattening trees to nearly depth 1!
 
 Maintains a partition of $n$ elements with `MakeSet`, `Find(x)`, `Union(x, y)`.
 - **Heuristics:**
@@ -213,21 +238,19 @@ void union_sets(int parent[], int rank[], int x, int y) {
 
 ---
 
-## 6. Linear Pointer Invariants & SFSD File Organizations (`ALSDS` / `SFSD`)
+## 6. Static Array/Record Discipline & SFSD File Organizations (`ALSDS` / `SFSD`)
 
-### A. Linked-List, Stack & Queue Pointer Invariants (`ALSDS` / `ALSDD`)
-- **Operations Summary:** Contiguous Array ($O(1)$ access, $O(n)$ mid-insert/delete), Singly/Doubly Linked List ($O(n)$ search, $O(1)$ insert/delete given node/predecessor pointer), Hash Table ($O(1)$ expected search/insert/delete), Balanced BST ($O(\log n)$ worst-case).
-- **Linked List Variants:**
-  - *Singly / Doubly Linked:* `next` (and `prev` for $O(1)$ self-deletion & bidirectional traversal), terminated by `NULL`.
-  - *Circular Linked List:* Tail `next` points back to `head` (ideal for round-robin / buffers); traversal invariant stops strictly when `curr == head` after at least 1 step.
-- **Stack (LIFO) & Queue (FIFO):** Stack maintains `top` pointer (`push`/`pop` in $O(1)$ at list head). Queue maintains `front` and `rear` pointers (`enqueue` at `rear`, `dequeue` at `front` in $O(1)$, maintaining invariant `front == NULL iff rear == NULL`).
-- **In-Place List Reversal ($O(n)$ time, $O(1)$ space):** Maintain 3 pointers (`prev`, `curr`, `next`); invariant: `prev` points to the reversed prefix and `curr` points to the untouched suffix.
-- **Floyd's Tortoise-and-Hare Cycle Detection ($O(n)$ time, $O(1)$ space):** Advance `slow` by 1 and `fast` by 2; if they meet inside a cycle of length $C$ after tail length $\mu$, resetting one pointer to `head` and stepping both by 1 finds the cycle entry at $\mu$!
+### A. Static Arrays, Matrices, Records & Modularity (`ESI ALSDS`)
+- **Contiguous Array vs. Record (`Enregistrement`):** Static 1D arrays give $O(1)$ indexed access (`base + i * elem_size`), 2D matrices `M[r][c]` lay out elements linearly in row-major order `i * cols + j`, and fixed-capacity record tables track logical count $N \le N_{\max}$ alongside insertion/deletion shifts ($O(N)$ worst-case in sorted arrays, $O(1)$ append in unsorted arrays).
+- **ESI `ALSDS` Exam Method (Interface / Analysis / Algorithm Discipline):**
+  1. Always declare explicit input/output types and parameter modes (`Donnée`, `Résultat`, `Donnée/Résultat`).
+  2. Separate sub-problems cleanly into small single-purpose procedures/functions (unless an exam explicitly forbids modularity!).
+  3. Trace loops with an explicit **execution trace table** (*tableau de déroulement*) tracking every variable on each iteration (`ALSDS CI 2025–2026`).
 
 ### B. Sequential File Structures & Block I/O Costs (Prof. Hidouci `SFSD`)
-Let $N$ be the number of records, $b$ the blocking factor (max records/block), $n_b = \lceil N / b \rceil$ the number of data blocks, and $L / E$ denote disk block Read / Write accesses:
+Let $N$ be the number of records, $b$ the blocking factor (max records/block), $n_b = \lceil N / b \rceil$ the number of data blocks, and $L / E$ denote disk block Read (`LireDir`) / Write (`EcrireDir`) accesses:
 
-| File Model | Organization (`T`=Table, `L`=Linked List, `O`=Ordered, `F`=Fixed, `V`=Variable, `C`=Spanned) | Search Cost | Insertion Cost | Deletion Cost |
+| File Model | Organization (`T`=Contiguous Table, `L`=Linked Blocks, `O`=Ordered, `F`=Fixed, `V`=Variable, `C`=Spanned) | Search Cost | Insertion Cost | Deletion Cost |
 | :--- | :--- | :--- | :--- | :--- |
 | **`TOF`** | Contiguous blocks, Ordered, Fixed-size records | $O(\log_2 n_b)$ ($L$) via binary search | $O(n_b)$ ($L + E$) due to record shifting | Logical ($1 L + 1 E$); Physical $O(n_b)$ |
 | **`TŌF`** | Contiguous blocks, Unordered, Fixed-size records | $O(n_b)$ ($n_b / 2$ avg) | **$O(1)$** ($1 L + 1 E$ at tail!) | Logical $O(n_b)$ search + $1 E$; swap-last $O(1)$ after found |
@@ -236,3 +259,8 @@ Let $N$ be the number of records, $b$ the blocking factor (max records/block), $
 
 - **Load Factor (*Taux de chargement*):** $\alpha = \frac{N}{n_b \cdot b}$ (triggers periodic file reorganization when logical deletions drop active occupancy below threshold).
 - **External Sorting (Multi-Way Merge Sort):** Phase 1 creates $\lceil n_b / M \rceil$ sorted runs of size $M$ RAM blocks ($2 n_b$ I/Os); Phase 2 performs $(M-1)$-way merge in $\lceil \log_{M-1}(n_b/M) \rceil$ passes, totaling $2 n_b \left(1 + \lceil \log_{M-1}(n_b / M) \rceil\right)$ I/Os.
+
+> [!TIP]
+> **Common SFSD Exam Traps**
+> - **Forgetting the header read/write or counting RAM operations as disk I/Os:** In `SFSD`, RAM array comparisons inside a loaded buffer cost $0$ I/Os; only `LireDir`/`EcrireDir` (plus header load/save if asked) count!
+> - **Using `TOF` without bulk loading factor $\alpha < 1$:** Bulk loading a sorted `TOF` at $\alpha = 75\%$ leaves free slots in each block so early insertions avoid inter-block shifting.

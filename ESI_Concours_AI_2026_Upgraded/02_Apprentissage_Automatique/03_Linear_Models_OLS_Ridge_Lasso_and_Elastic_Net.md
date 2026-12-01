@@ -20,14 +20,21 @@ status: complete
 
 # Linear Models: OLS, Ridge ($L_2$), Lasso ($L_1$), and Elastic Net
 
-> [!abstract] Exam Focus (ESI ML / ANAD / MASD)
+> [!IMPORTANT]
+> **Exam Focus (ESI ML / ANAD / MASD)**
 > Linear regression spans three ESI courses simultaneously: scalar/ANOVA derivations in **ANAD**, empirical modeling in **ML**, and closed-form / proximal gradient proofs in **MASD**. Expect exact Normal Equation matrix calculus, scalar OLS hand calculations, Ridge vs. Lasso **Bayesian MAP equivalence**, and Elastic Net optimization via **Forward–Backward proximal splitting**.
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|Hessian Convexity, Subgradients & Proximal ISTA]]
-- [[02_Statistical_Learning_Theory_Bias_Variance_PAC_VC|Bias-Variance Trade-off via Regularization]]
-- [[04_Logistic_Regression_Softmax_and_GLM|Generalized Linear Models & Logistic Regression]]
-- [[09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD|ANOVA & Multiple Regression in ANAD]]
+- [Hessian Convexity, Subgradients & Proximal ISTA](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Bias-Variance Trade-off via Regularization](02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md)
+- [Generalized Linear Models & Logistic Regression](04_Logistic_Regression_Softmax_and_GLM.md)
+- [ANOVA & Multiple Regression in ANAD](09_Dimensionality_Reduction_PCA_SVD_LDA_and_ANAD.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **OLS** drops a straight hyperplane cleanly through data by orthogonal projection, **but** blows up when features are correlated ($X^T X$ nearly singular!).
+> - **Ridge ($L_2$)** shrinks all weights smoothly by adding $+\lambda I$ to the diagonal of $X^T X$, making inversion rock-solid (circular constraint ball $\sum w_j^2 \le t$ rarely hits coordinate axes).
+> - **Lasso ($L_1$)** uses a **diamond** ball $\sum |w_j| \le t$: as error contours expand, they strike the sharp corners on the axes first, **setting irrelevant feature weights strictly to $0$** (embedded feature selection!).
 
 ---
 

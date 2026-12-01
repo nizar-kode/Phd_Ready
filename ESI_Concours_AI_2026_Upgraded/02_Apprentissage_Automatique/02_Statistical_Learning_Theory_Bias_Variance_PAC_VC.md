@@ -13,22 +13,29 @@ tags:
   - vc-dimension
   - pac-learning
   - esi-concours
-module: ML / MASD / 3CS ML
+module: ML / MASD
 importance: critical
 status: complete
 ---
 
 # Statistical Learning Theory: Bias-Variance, PAC Learning, and VC-Dimension
 
-> [!abstract] Exam Focus (ESI 2CS ML / 3CS ML / Concours)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS ML / MASD / Concours)**
 > Written AI PhD exams love proving *why* models generalize or overfit. You should be able to derive the **Bias–Variance–Noise decomposition** line-by-line from $\mathbb{E}[(y - \hat{f}(x))^2]$, explain **Empirical vs. Structural Risk Minimization (ERM vs. SRM)**, compute the **VC-dimension** of simple hypothesis classes (thresholds, intervals, hyperplanes), and state **Hoeffding / PAC sample complexity bounds**.
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|Convex ERM Optimization]]
-- [[03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net|Regularization as Bias-Variance Trade-off]]
-- [[05_Support_Vector_Machines_KKT_Dual_and_Kernels|SVM Margin & Structural Risk Minimization]]
-- [[07_Decision_Trees_Bagging_Random_Forest_and_Boosting|Bagging Reduces Variance / Boosting Reduces Bias]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [Convex ERM Optimization](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Regularization as Bias-Variance Trade-off](03_Linear_Models_OLS_Ridge_Lasso_and_Elastic_Net.md)
+- [SVM Margin & Structural Risk Minimization](05_Support_Vector_Machines_KKT_Dual_and_Kernels.md)
+- [Bagging Reduces Variance / Boosting Reduces Bias](07_Decision_Trees_Bagging_Random_Forest_and_Boosting.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Bias vs. Variance:** Imagine shooting arrows at a bullseye. **High Bias** = consistently hitting the wrong spot (model too simple / underfitting). **High Variance** = shots scattered wildly around the target whenever the training set changes slightly (model too flexible / overfitting).
+> - **ERM vs. SRM:** Just fitting training data well (*ERM*) encourages memorizing noise. *Structural Risk Minimization* adds a simplicity penalty so generalization holds on unseen test points.
+> - **VC Dimension:** Measures the largest number of points a model family can separate under *every* possible binary labeling—like a visual gauge of memorization power!
 
 ---
 

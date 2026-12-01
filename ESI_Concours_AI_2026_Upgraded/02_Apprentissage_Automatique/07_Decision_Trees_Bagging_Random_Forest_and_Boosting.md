@@ -14,21 +14,28 @@ tags:
   - adaboost
   - gradient-boosting
   - esi-concours
-module: ML / 3CS ML
+module: ML
 importance: critical
 status: complete
 ---
 
 # Decision Trees, Bagging, Random Forests, and Boosting
 
-> [!abstract] Exam Focus (ESI 2CS ML / 3CS ML / Concours)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS ML / Concours)**
 > ESI ML exams consistently test: (1) manual calculation of **Entropy, Information Gain, Gain Ratio (C4.5), and Gini (CART)**, (2) **why Bagging & Random Forest reduce variance** ($\rho\sigma^2 + \frac{1-\rho}{B}\sigma^2$) and how **OOB error** works, and (3) **AdaBoost** weight updates and its exact **exponential loss derivation** of $\alpha_t = \frac{1}{2}\ln\!\left(\frac{1-\epsilon_t}{\epsilon_t}\right)$ + **Gradient Boosting**!
 
 ## Prerequisites & Connections
-- [[02_Statistical_Learning_Theory_Bias_Variance_PAC_VC|Bias-Variance Decomposition]]
-- [[01_Convex_Analysis_and_Optimization_Theory|Taylor Expansion & Functional Optimization]]
-- [[12_Evaluation_Metrics_Loss_Functions_and_Validation|Cross-Entropy, Gini & Exponential Loss]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [Bias-Variance Decomposition](02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md)
+- [Taylor Expansion & Functional Optimization](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Cross-Entropy, Gini & Exponential Loss](12_Evaluation_Metrics_Loss_Functions_and_Validation.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Single Tree:** Cuts feature space into orthogonal boxes (low bias, **high variance**—changing 3 training rows can flip the root split!).
+> - **Random Forest (`Bagging + Feature Subsampling`):** Trains $B$ noisy trees in **parallel** on bootstrap samples and averages them. Feature subsampling ($m \approx \sqrt{p}$) stops one strong variable from dominating every tree, shrinking correlation $\rho$ so variance collapses while bias stays low! Every tree ignores ~36.8% of data (**OOB**), giving free built-in validation.
+> - **Boosting (`AdaBoost / GBDT`):** Trains weak trees **sequentially**: each new tree zooms in on the exact mistakes/residuals the previous ensemble made, steadily crushing **bias**!
 
 ---
 

@@ -13,21 +13,27 @@ tags:
   - loss-functions
   - cross-validation
   - esi-concours
-module: ML / ANAD / MLA
+module: ML / ANAD
 importance: critical
 status: complete
 ---
 
 # Evaluation Metrics, Loss Functions, ROC/AUC, and Validation
 
-> [!abstract] Exam Focus (ESI 2CS ML / 3CS ML / Concours)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS ML / ANAD / Concours)**
 > ESI exams consistently test metric selection traps on imbalanced data (Precision vs. Recall vs. $F_1$ vs. PR-AUC vs. ROC-AUC), exact **ROC curve construction & probabilistic AUC theorem**, **loss function gradients & outlier robustness** (MSE vs. MAE vs. Huber, Cross-Entropy vs. Hinge), and **leakage-free validation** (Stratified & Nested Cross-Validation).
 
 ## Prerequisites & Connections
-- [[02_Statistical_Learning_Theory_Bias_Variance_PAC_VC|True Risk, Generalization & CV Error]]
-- [[04_Logistic_Regression_Softmax_and_GLM|Log-Loss & Probability Calibration]]
-- [[05_Support_Vector_Machines_KKT_Dual_and_Kernels|Hinge Loss & Margin Interpretation]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [True Risk, Generalization & CV Error](02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md)
+- [Log-Loss & Probability Calibration](04_Logistic_Regression_Softmax_and_GLM.md)
+- [Hinge Loss & Margin Interpretation](05_Support_Vector_Machines_KKT_Dual_and_Kernels.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Metric Trap on Imbalanced Data:** If $99\%$ of transactions are legitimate, predicting "never fraud" gets $99\%$ Accuracy while catching $0\%$ fraud! Use **Precision/Recall/$F_1$/MCC** and **PR-AUC** (which drops sharply when false positives flood tiny positive classes), and remember **ROC-AUC** = probability a randomly drawn positive outranks a randomly drawn negative!
+> - **Data Leakage Trap:** Computing scaler means ($\mu, \sigma$), PCA, or SMOTE *before* splitting train/CV leaks test-fold statistics into training and produces overly optimistic scores—always fit inside each fold!
 
 ---
 

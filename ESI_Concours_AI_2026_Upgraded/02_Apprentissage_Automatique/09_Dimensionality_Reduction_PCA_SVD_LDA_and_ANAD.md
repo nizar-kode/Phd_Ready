@@ -22,14 +22,21 @@ status: complete
 
 # Dimensionality Reduction: PCA, SVD, LDA, and Factorial Analysis
 
-> [!abstract] Exam Focus (ESI 2CS-SID ANAD / ML)
+> [!IMPORTANT]
+> **Exam Focus (ESI 2CS-SID ANAD / ML)**
 > In ESI's **ANAD** and **ML** exams, PCA (ACP) is never just "compute eigenvalues." You must understand the **Rayleigh quotient variance-maximization proof**, **minimum reconstruction error proof**, **SVD equivalence**, **normalized vs. unnormalized ACP** (Kaiser criterion, $\cos^2$, correlation circle), **Fisher's LDA** ($D^{-1} E u = \lambda u$), and **Correspondence Analysis (AFC / ACM)** via $\chi^2$ distance!
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|Lagrange Multipliers & Spectral Theorem]]
-- [[06_Bayesian_Learning_Naive_Bayes_and_kNN|Curse of Dimensionality & Mahalanobis Distance]]
-- [[08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM|Huygens Inertia Decomposition]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [Lagrange Multipliers & Spectral Theorem](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Curse of Dimensionality & Mahalanobis Distance](06_Bayesian_Learning_Naive_Bayes_and_kNN.md)
+- [Huygens Inertia Decomposition](08_Clustering_KMeans_Hierarchical_DBSCAN_and_GMM_EM.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model (`ANAD` Unifying View)**
+> - **PCA (`ACP` — Unsupervised):** Rotates axes to point along directions of **maximum spread (variance)** so projecting onto top $k$ axes keeps the sharpest possible shadow of the point cloud! Always use **normed ACP** (correlation matrix $R$, total inertia $= p$) when features have mixed units; keep axes with $\lambda > 1$ (Kaiser) or cumulative inertia $\ge 80\%$.
+> - **Fisher LDA (`AFD` — Supervised):** Finds axes that **push class centers apart** ($u^T E u$) while **squashing within-class scatter** ($u^T V u$), solved by eigenvalues of $V^{-1} E$ (or symmetric $E V^{-1}$ / $D^{-1} E$).
+> - **Correspondence Analysis (`AFC` / `AFCM`):** Applies weighted PCA to contingency tables using the $\chi^2$ distance so row and column profiles share one joint factorial map!
 
 ---
 
@@ -63,8 +70,10 @@ $$\frac{1}{n-1} X^T X = V \left(\frac{S^2}{n-1}\right) V^T$$
 
 ### ANAD Interpretation Metrics (ESI Exam Essentials)
 - **Explained Variance Ratio (*Taux d'inertie*):** $\frac{\lambda_k}{\sum_{j=1}^d \lambda_j}$.
-- **Quality of Representation ($\cos^2$):** For individual $i$ on axis $k$, $\cos^2(i, k) = \frac{z_{ik}^2}{\|x_i\|_2^2}$; for variable $j$ in normed ACP, coordinate on correlation circle is $\operatorname{corr}(X_j, Z_k) = \sqrt{\lambda_k} v_{jk}$ (sum of $\cos^2$ over all axes = 1).
-- **Kaiser Criterion (Normed ACP):** Keep axes with $\lambda_k > 1$ (since average eigenvalue of correlation matrix $R$ is $\frac{\operatorname{tr}(R)}{d} = 1$, $\lambda_k > 1$ explains more variance than a single original variable).
+- **How to Spot Normed ACP Immediately (`ANAD 2021–2026`):** Total inertia equals exact number of variables ($\sum \lambda_j = \operatorname{tr}(R) = d$) and every variable sits *inside or on the unit correlation circle*!
+- **Quality of Representation ($\cos^2$):** For individual $i$ on axis $k$, $\cos^2(i, k) = \frac{z_{ik}^2}{\|x_i\|_2^2}$; for variable $j$ in normed ACP, coordinate on correlation circle is $\operatorname{corr}(X_j, Z_k) = \sqrt{\lambda_k} v_{jk}$ (only interpret angles/proximities between variables whose $\cos^2$ sum on plane $(1,2)$ is close to $1$, near the unit circle!).
+- **Kaiser Criterion (Normed ACP):** Keep axes with $\lambda_k > 1$ (since average eigenvalue of correlation matrix $R$ is $\frac{\operatorname{tr}(R)}{d} = 1$, $\lambda_k > 1$ explains more variance than a single original variable), alongside elbow/scree plot and $\ge 80\%$ cumulative inertia.
+- **Individual vs. Variable Duality (`V` vs. `W`):** $V = \frac{1}{n}X^T X$ ($d\times d$) and $W = \frac{1}{n}X X^T$ ($n\times n$) share the exact same non-zero eigenvalues $\lambda_k$, and eigenvectors transform via $u_k = \frac{1}{\sqrt{n\lambda_k}} X v_k$!
 
 ---
 
@@ -125,4 +134,4 @@ Given a sparse user–item rating matrix $R \in \mathbb{R}^{n_u \times n_i}$ wit
 - **Regularized Objective (Alternating Least Squares / SGD):**
   $$\min_{P, Q} \sum_{(u, i) \in \Omega} \left(r_{ui} - p_u^T q_i\right)^2 + \lambda \left(\sum_{u=1}^{n_u} \|p_u\|_2^2 + \sum_{i=1}^{n_i} \|q_i\|_2^2\right)$$
   *(Classical SVD requires dense matrices; optimizing only over observed $\Omega$ avoids imputing missing ratings as zeros and handles the **cold-start** problem via side features or content-based priors.)*
-- **Evaluation:** Measured via [[12_Evaluation_Metrics_Loss_Functions_and_Validation|RMSE]] $\sqrt{\frac{1}{|R_{\text{test}}|} \sum_{(u,i) \in R_{\text{test}}} (r_{ui} - \hat{r}_{ui})^2}$ or ranking metrics ($\text{Precision}@K$, NDCG).
+- **Evaluation:** Measured via [RMSE](12_Evaluation_Metrics_Loss_Functions_and_Validation.md) $\sqrt{\frac{1}{|R_{\text{test}}|} \sum_{(u,i) \in R_{\text{test}}} (r_{ui} - \hat{r}_{ui})^2}$ or ranking metrics ($\text{Precision}@K$, NDCG).

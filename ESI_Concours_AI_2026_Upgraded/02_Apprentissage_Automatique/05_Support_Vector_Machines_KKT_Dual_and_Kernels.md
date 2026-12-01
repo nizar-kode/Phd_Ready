@@ -13,21 +13,28 @@ tags:
   - kernels
   - convex-optimization
   - esi-concours
-module: ML / MASD / 3CS ML
+module: ML / MASD
 importance: critical
 status: complete
 ---
 
 # Support Vector Machines: Primal, Dual, KKT, and Kernels
 
-> [!abstract] Exam Focus (ESI ML / MASD / Concours)
-> SVM is one of the highest-yield topics in ESI AI exams (tested in 2022–2026 ML exams!). You must know BOTH: (1) how to derive the **Dual QP** from the **Primal QP** using Lagrangian stationarity + **KKT complementary slackness** (including soft-margin $0 \le \alpha_i \le C$ box constraints), and (2) how to solve small 2D/3D SVM instances **by hand** cleanly, plus explain **Mercer's Theorem** and **Hinge Loss equivalence**.
+> [!IMPORTANT]
+> **Exam Focus (ESI ML / MASD / Concours)**
+> SVM is one of the highest-yield topics in ESI AI exams (`2021–2026` ML CI/CF exams every year!). You must know BOTH: (1) how to derive the **Dual QP** from the **Primal QP** using Lagrangian stationarity + **KKT complementary slackness** (including soft-margin $0 \le \alpha_i \le C$ box constraints), and (2) how to solve small 2D/3D SVM instances **by hand** cleanly, plus explain **Mercer's Theorem** and **Hinge Loss equivalence**.
 
 ## Prerequisites & Connections
-- [[01_Convex_Analysis_and_Optimization_Theory|Lagrangian Duality, Slater's Condition & KKT]]
-- [[02_Statistical_Learning_Theory_Bias_Variance_PAC_VC|Structural Risk Minimization & Margin Bounds]]
-- [[04_Logistic_Regression_Softmax_and_GLM|Log-Loss vs. Hinge Loss]]
-- [[Machine_Learning_Theory_Mindmap|Machine Learning Theory Mindmap]]
+- [Lagrangian Duality, Slater's Condition & KKT](01_Convex_Analysis_and_Optimization_Theory.md)
+- [Structural Risk Minimization & Margin Bounds](02_Statistical_Learning_Theory_Bias_Variance_PAC_VC.md)
+- [Log-Loss vs. Hinge Loss](04_Logistic_Regression_Softmax_and_GLM.md)
+- [Machine Learning Theory Mindmap](../00_Mindmaps/Machine_Learning_Theory_Mindmap.md)
+
+> [!NOTE]
+> **Big Picture & Intuitive Mental Model**
+> - **Why Maximize the Margin?** Infinitely many lines can separate two linearly separable clusters, but a razor-thin border easily misclassifies slightly noisy test points. Placing the **widest street** ($\text{width} = 2/\|w\|$) between the two classes gives maximum safety buffer!
+> - **Support Vectors ($\alpha_i > 0$):** Points sitting well behind the sidewalk have $\alpha_i = 0$ and can be deleted without moving the road! Only points touching the curb or violating the street ($\alpha_i > 0$) determine $w = \sum \alpha_i y_i x_i$.
+> - **Kernel Trick:** When points aren't linearly separable in 2D (e.g., nested circles), a valid kernel $K(x,z) = \phi(x)^T \phi(z)$ measures dot products in a higher dimension *without ever paying the cost to compute $\phi(x)$*.
 
 ---
 
